@@ -86,11 +86,3 @@ Shoes-Ecommerce-Website/
     │   └── customers.js        # Real-time user management & spend analytics
     ├── coupons/                # Create & manage promotional discount codes
     └── messages/               # View & respond to customer contact submissions
-
-
-👨‍💻 Developer
-Zahid Hussain
-
-GitHub: View My GitHub Profile
-
-LinkedIn: Connect on LinkedIn
