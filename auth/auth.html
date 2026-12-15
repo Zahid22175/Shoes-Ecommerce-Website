@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STRIDE | Sign In or Create Account</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+
+    <!-- Brand Color Tokens -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ["Plus Jakarta Sans", "sans-serif"] },
+                    colors: {
+                        brand: {
+                            50: "#fff7ed",
+                            100: "#ffedd5",
+                            500: "#f97316",
+                            600: "#ea580c",
+                            700: "#c2410c"
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+            background: linear-gradient(120deg, #f97316 0%, #ea580c 52%, #c2410c 100%);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f4f4f5;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ea580c;
+            border-radius: 9999px;
+        }
+
+        @keyframes shoeGentleFloat {
+
+            0%,
+            100% {
+                transform: scale(1.04) translateY(0px);
+            }
+
+            50% {
+                transform: scale(1.07) translateY(-8px);
+            }
+        }
+
+        .shoe-motion {
+            animation: shoeGentleFloat 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="text-zinc-900 antialiased selection:bg-zinc-950 selection:text-white min-h-screen
+    flex flex-col justify-between px-4 py-6 sm:py-8">
+
+    <!-- TOP HEADER -->
+    <header class="w-full max-w-5xl mx-auto flex items-center justify-between gap-4">
+        <a href="../index.html" class="inline-flex items-center gap-2.5 text-2xl sm:text-3xl font-black
+            italic tracking-tighter text-white uppercase drop-shadow-sm">
+            <i class="fa-solid fa-shoe-prints text-xl sm:text-2xl not-italic"></i>
+            <span>STRIDE</span>
+        </a>
+
+        <div class="flex items-center gap-4">
+            <a href="../shop/shop.html" class="text-xs font-extrabold uppercase tracking-wider text-white/90
+                hover:text-white transition">
+                Browse Store &rarr;
+            </a>
+
+            <a href="../index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full
+                bg-white/15 hover:bg-white/25 text-white text-xs font-bold backdrop-blur-xs transition">
+                <span>Home</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN SPLIT AUTH CARD -->
+    <main class="w-full max-w-5xl mx-auto my-auto py-5">
+        <div class="bg-white rounded-[28px] shadow-[0_28px_70px_rgba(15,23,42,0.28)] 
+            overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[540px]">
+
+            <!-- SHOWCASE & TAB SWITCHER -->
+            <div id="left-shoe-panel" class="relative lg:col-span-6 min-h-[260px] sm:min-h-[320px] lg:min-h-full
+                bg-gradient-to-br from-orange-600 via-red-700 to-zinc-950 overflow-hidden flex
+                items-center justify-end">
+
+                <img id="auth-shoe-image" src="../images/Login.png" alt="STRIDE Running Shoe" class="shoe-motion 
+                    absolute inset-0 w-full h-full object-cover object-center select-none" />
+
+                <div id="no-image-backdrop" class="hidden absolute inset-0 bg-gradient-to-br from-orange-500 
+                    via-orange-600 to-zinc-950 flex-col items-start justify-end p-8 sm:p-10 text-white">
+
+                    <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-xs 
+                        flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-shoe-prints text-2xl text-white"></i>
+                    </div>
+
+                    <p class="text-2xl sm:text-3xl font-black italic tracking-tight uppercase leading-none">
+                        STRIDE RUN
+                    </p>
+
+                    <p class="text-xs font-semibold text-white/80 mt-2 max-w-[220px]">
+                        Everyday performance footwear built for speed and comfort.
+                    </p>
+                </div>
+
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50
+                    via-black/10 to-black/20">
+                </div>
+
+                <!-- Mobile Mode Switcher -->
+                <div class="relative z-10 flex lg:hidden w-full items-end justify-center p-4 gap-2">
+                    <button type="button" id="tab-login-mobile" data-auth-mode="login" class="auth-mobile-tab px-5
+                        py-2.5 rounded-full text-xs font-black uppercase tracking-wider bg-white 
+                        text-zinc-950 shadow-md transition cursor-pointer">
+                        LOGIN
+                    </button>
+
+                    <button type="button" id="tab-signup-mobile" data-auth-mode="signup" class="auth-mobile-tab px-5
+                        py-2.5 rounded-full text-xs font-black uppercase tracking-wider bg-zinc-950/75 
+                        text-white hover:bg-zinc-950 backdrop-blur-xs transition cursor-pointer">
+                        SIGN UP
+                    </button>
+                </div>
+
+                <!-- Desktop Mode Tabs -->
+                <div id="auth-tabs-wrapper" class="hidden lg:flex flex-col items-end gap-3 relative z-10 py-10">
+                    <button type="button" id="tab-login-desktop" data-auth-mode="login" class="auth-desktop-tab 
+                        w-36 py-3 px-6 rounded-l-full text-right text-xs font-black uppercase tracking-wider
+                        bg-white text-zinc-950 shadow-[0_10px_25px_rgba(0,0,0,0.25)] transition-all cursor-pointer">
+                        LOGIN
+                    </button>
+
+                    <button type="button" id="tab-signup-desktop" data-auth-mode="signup" class="auth-desktop-tab 
+                        w-32 py-3 px-6 rounded-l-full text-right text-xs font-black uppercase 
+                        tracking-wider bg-zinc-950/65 text-white hover:bg-zinc-950/85 backdrop-blur-xs 
+                        transition-all cursor-pointer">
+                        SIGN UP
+                    </button>
+                </div>
+            </div>
+
+            <!-- FORMS PANEL -->
+            <div class="lg:col-span-6 p-7 sm:p-10 xl:p-12 flex flex-col justify-between bg-white">
+                <div class="flex items-center justify-between">
+
+                    <span id="auth-mode-badge" class="text-[11px] font-extrabold uppercase tracking-widest 
+                        text-brand-600">
+                        Member Login
+                    </span>
+
+                    <span class="w-10 h-10 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center">
+                        <i class="fa-solid fa-shoe-prints text-base"></i>
+                    </span>
+                </div>
+
+                <div class="my-auto py-6 w-full max-w-sm mx-auto">
+
+                    <!-- LOGIN FORM -->
+                    <form id="login-form" class="space-y-6">
+                        <div>
+                            <label for="login-email" class="sr-only">Email</label>
+                            <div class="relative flex items-center border-b border-zinc-300 
+                                focus-within:border-brand-600 transition">
+
+                                <span class="w-7 h-7 rounded-full bg-zinc-900 text-white flex items-center
+                                    justify-center text-xs shrink-0 mr-3">
+                                    <i class="fa-regular fa-user text-[11px]"></i>
+                                </span>
+
+                                <input type="email" id="login-email" required autocomplete="email" placeholder="Email"
+                                    class="w-full py-3 bg-transparent text-sm font-medium text-zinc-900
+                                    placeholder-zinc-400 focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="login-password" class="sr-only">Password</label>
+                            <div class="relative flex items-center border-b border-zinc-300 
+                                focus-within:border-brand-600 transition">
+
+                                <span class="w-7 h-7 rounded-full bg-zinc-900 text-white flex items-center 
+                                    justify-center text-xs shrink-0 mr-3">
+                                    <i class="fa-solid fa-lock text-[11px]"></i>
+                                </span>
+
+                                <input type="password" id="login-password" required autocomplete="current-password"
+                                    placeholder="Password" class="w-full py-3 pr-9 bg-transparent text-sm 
+                                    font-medium text-zinc-900 placeholder-zinc-400 focus:outline-none" />
+
+                                <button type="button" data-toggle-password="login-password"
+                                    aria-label="Toggle password visibility" class="text-zinc-400 hover:text-zinc-900 
+                                    transition cursor-pointer">
+                                    <i class="fa-regular fa-eye text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1">
+                            <button type="button" id="open-forgot-password-btn" class="text-xs font-bold text-zinc-500 
+                                hover:text-brand-600 transition cursor-pointer">
+                                Forget Password?
+                            </button>
+
+                            <button type="submit" class="px-8 py-2.5 bg-gradient-to-r from-brand-600 to-brand-500 
+                                rounded-full hover:from-brand-700 hover:to-brand-600 text-white text-xs
+                                font-black uppercase tracking-wider shadow-md shadow-brand-600/25 transition-all 
+                                cursor-pointer">
+                                LOGIN
+                            </button>
+                        </div>
+
+                        <p id="login-error" class="text-rose-600 text-xs font-semibold text-center min-h-[1rem]"></p>
+                    </form>
+
+                    <!-- SIGN UP FORM -->
+                    <form id="signup-form" class="space-y-5 hidden">
+                        <div>
+                            <label for="signup-name" class="sr-only">Full Name</label>
+                            <div class="relative flex items-center border-b border-zinc-300
+                                 focus-within:border-brand-600 transition">
+
+                                <span class="w-7 h-7 rounded-full bg-zinc-900 text-white flex items-center 
+                                    justify-center text-xs shrink-0 mr-3">
+                                    <i class="fa-regular fa-id-card text-[11px]"></i>
+                                </span>
+
+                                <input type="text" id="signup-name" required autocomplete="name" placeholder="Full Name"
+                                    class="w-full py-3 bg-transparent text-sm font-medium text-zinc-900
+                                    placeholder-zinc-400 focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="signup-email" class="sr-only">Email</label>
+                            <div class="relative flex items-center border-b border-zinc-300 
+                                focus-within:border-brand-600 transition">
+
+                                <span class="w-7 h-7 rounded-full bg-zinc-900 text-white flex items-center
+                                    justify-center text-xs shrink-0 mr-3">
+                                    <i class="fa-regular fa-envelope text-[11px]"></i>
+                                </span>
+
+                                <input type="email" id="signup-email" required autocomplete="email" placeholder="Email"
+                                    class="w-full py-3 bg-transparent text-sm font-medium text-zinc-900 
+                                    placeholder-zinc-400 focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="signup-password" class="sr-only">Password</label>
+                            <div class="relative flex items-center border-b border-zinc-300 
+                                focus-within:border-brand-600 transition">
+
+                                <span class="w-7 h-7 rounded-full bg-zinc-900 text-white flex items-center
+                                    justify-center text-xs shrink-0 mr-3">
+                                    <i class="fa-solid fa-lock text-[11px]"></i>
+                                </span>
+
+                                <input type="password" id="signup-password" required autocomplete="new-password"
+                                    placeholder="Password" class="w-full py-3 pr-9 bg-transparent text-sm 
+                                    font-medium text-zinc-900 placeholder-zinc-400 focus:outline-none" />
+
+                                <button type="button" data-toggle-password="signup-password"
+                                    aria-label="Toggle password visibility" class="text-zinc-400 hover:text-zinc-900
+                                    transition cursor-pointer">
+                                    <i class="fa-regular fa-eye text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-brand-600 
+                                to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white text-xs 
+                                font-black uppercase tracking-wider shadow-md shadow-brand-600/25 transition-all
+                                cursor-pointer">
+                                CREATE ACCOUNT
+                            </button>
+                        </div>
+
+                        <p id="signup-error" class="text-rose-600 text-xs font-semibold text-center min-h-[1rem]"></p>
+                    </form>
+
+                    <!-- FORGOT PASSWORD FORM -->
+                    <form id="reset-password-form" class="space-y-5 hidden">
+                        <div>
+                            <label for="reset-email" class="sr-only">Email</label>
+                            <div class="relative flex items-center border-b border-zinc-300
+                                focus-within:border-brand-600 transition">
+
+                                <span class="w-7 h-7 rounded-full bg-zinc-900 text-white flex items-center
+                                    justify-center text-xs shrink-0 mr-3">
+                                    <i class="fa-regular fa-envelope text-[11px]"></i>
+                                </span>
+
+                                <input type="email" id="reset-email" required autocomplete="email"
+                                    placeholder="Enter your email" class="w-full py-3 bg-transparent text-sm 
+                                    font-medium text-zinc-900 placeholder-zinc-400 focus:outline-none" />
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-brand-600 
+                            to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white text-xs 
+                            font-black uppercase tracking-wider shadow-md shadow-brand-600/25 transition-all 
+                            cursor-pointer">
+                            SEND RESET LINK
+                        </button>
+
+                        <div class="text-center">
+                            <button type="button" id="back-to-login-btn" class="text-xs font-bold text-zinc-500 
+                                hover:text-zinc-900 transition cursor-pointer">
+                                &larr; Back to Login
+                            </button>
+                        </div>
+
+                        <p id="reset-feedback" class="hidden text-emerald-600 text-xs font-semibold text-center"></p>
+                        <p id="reset-error" class="text-rose-600 text-xs font-semibold text-center min-h-[1rem]"></p>
+                    </form>
+                </div>
+
+                <!-- BOTTOM BAR -->
+                <div class="pt-3 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-400">
+                    <a href="../index.html" class="font-bold text-zinc-500 hover:text-zinc-950 transition">
+                        &larr; Back to Home
+                    </a>
+                    <span>STRIDE Auth</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full max-w-5xl mx-auto text-center text-[11px] text-white/80">
+        &copy; 2026 STRIDE Footwear. All rights reserved.
+    </footer>
+
+    <script type="module" src="./auth.js"></script>
+</body>
+
+</html>

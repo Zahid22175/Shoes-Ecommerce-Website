@@ -1,0 +1,267 @@
+/* ADMIN HOME PAGE STYLE */
+:root {
+    --brand-50: #fff7ed;
+    --brand-100: #ffedd5;
+    --brand-400: #fb923c;
+    --brand-500: #f97316;
+    --brand-600: #ea580c;
+    --brand-700: #c2410c;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #f97316;
+    border-radius: 9999px;
+}
+
+/* Desktop Sidebar */
+@media (min-width: 1024px) {
+    aside.lg-collapsed-completely {
+        width: 0 !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        border-right-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    aside.lg-collapsed-completely>* {
+        display: none !important;
+    }
+}
+
+/* Boxed Layout Mode */
+body.admin-boxed-layout {
+    background-color: #e2e8f0;
+    padding: 16px;
+}
+
+body.admin-boxed-layout #admin-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.18);
+    border: 1px solid #cbd5e1;
+}
+
+body:not(.admin-menu-scrollable).admin-boxed-layout #admin-shell {
+    height: calc(100vh - 32px);
+}
+
+/* Scrollable Menu & Header Positions */
+body.admin-menu-scrollable {
+    height: auto !important;
+    min-height: 100vh;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+body.admin-menu-scrollable #admin-shell {
+    height: auto !important;
+    min-height: 100vh;
+    overflow: visible !important;
+    align-items: flex-start;
+}
+
+body.admin-menu-scrollable #sidebar {
+    position: static !important;
+    height: auto !important;
+    min-height: 100vh;
+}
+
+body.admin-menu-scrollable #admin-main {
+    height: auto !important;
+    overflow: visible !important;
+}
+
+body.admin-header-scrollable #admin-top-header {
+    position: static !important;
+}
+
+/* Light Sidebar Surface */
+aside.sidebar-light-surface {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-right-color: #e2e8f0 !important;
+}
+
+aside.sidebar-light-surface .border-slate-800,
+aside.sidebar-light-surface .border-slate-800\/90 {
+    border-color: #e2e8f0 !important;
+}
+
+aside.sidebar-light-surface .sidebar-section-label {
+    color: #64748b !important;
+}
+
+aside.sidebar-light-surface .sidebar-nav-item:not(.bg-brand-500):not(#admin-logout-btn) {
+    color: #334155 !important;
+}
+
+aside.sidebar-light-surface .sidebar-nav-item:not(.bg-brand-500):not(#admin-logout-btn):hover {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+aside.sidebar-light-surface #desktop-collapse-sidebar-btn {
+    background-color: #f1f5f9 !important;
+    color: #334155 !important;
+}
+
+/* Dark Header Surface */
+header.header-dark-surface {
+    border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+    color: #f8fafc !important;
+}
+
+header.header-dark-surface #admin-page-title,
+header.header-dark-surface #header-admin-full-name {
+    color: #ffffff !important;
+}
+
+header.header-dark-surface #header-admin-role-label {
+    color: #cbd5e1 !important;
+}
+
+header.header-dark-surface #desktop-expand-sidebar-btn,
+header.header-dark-surface #open-mobile-drawer-btn,
+header.header-dark-surface #header-settings-icon-btn,
+header.header-dark-surface a[title="Customer Messages"] {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #f8fafc !important;
+}
+
+header.header-dark-surface #global-header-search {
+    color: #f8fafc !important;
+}
+
+header.header-dark-surface .border-slate-200 {
+    border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Icon Default */
+aside.menu-mode-icon-default,
+aside.menu-mode-icon-default>div {
+    overflow: visible !important;
+}
+
+aside.menu-mode-icon-default .sidebar-brand-text,
+aside.menu-mode-icon-default .sidebar-section-label,
+aside.menu-mode-icon-default .sidebar-badge,
+aside.menu-mode-icon-default #desktop-collapse-sidebar-btn {
+    display: none !important;
+}
+
+aside.menu-mode-icon-default .sidebar-nav-item {
+    position: relative;
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+aside.menu-mode-icon-default .sidebar-nav-item .sidebar-item-label {
+    display: none;
+    position: fixed;
+    left: 92px;
+    background: #ffffff;
+    color: var(--brand-500);
+    border: 1px solid var(--brand-100);
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    z-index: 80;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    pointer-events: none;
+}
+
+aside.menu-mode-icon-default .sidebar-nav-item .sidebar-item-label::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    border: 2px solid var(--brand-500);
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+aside.menu-mode-icon-default .sidebar-nav-item:hover .sidebar-item-label {
+    display: flex;
+    align-items: center;
+}
+
+/* Icon Hover */
+aside.menu-mode-icon-hover:not(:hover) .sidebar-brand-text,
+aside.menu-mode-icon-hover:not(:hover) .sidebar-section-label,
+aside.menu-mode-icon-hover:not(:hover) .sidebar-badge,
+aside.menu-mode-icon-hover:not(:hover) #desktop-collapse-sidebar-btn,
+aside.menu-mode-icon-hover:not(:hover) .sidebar-item-label {
+    display: none !important;
+}
+
+aside.menu-mode-icon-hover:not(:hover) .sidebar-nav-item {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Dark Mode / Dark Theme Background Support */
+body.admin-dark-mode {
+    color: #e2e8f0;
+}
+
+body.admin-dark-mode main>section:not(#setting-section)>div,
+body.admin-dark-mode #setting-section>div,
+body.admin-dark-mode #setting-section>form,
+body.admin-dark-mode #customizer-drawer,
+body.admin-dark-mode #admin-profile-dropdown {
+    background-color: #111827 !important;
+    border-color: #1e293b !important;
+    color: #f1f5f9 !important;
+}
+
+body.admin-dark-mode .text-slate-900,
+body.admin-dark-mode .text-slate-800 {
+    color: #f8fafc !important;
+}
+
+body.admin-dark-mode .text-slate-600,
+body.admin-dark-mode .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+body.admin-dark-mode .bg-slate-50,
+body.admin-dark-mode .bg-slate-50\/80,
+body.admin-dark-mode .bg-slate-50\/90,
+body.admin-dark-mode .bg-slate-100 {
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+}
+
+body.admin-dark-mode input,
+body.admin-dark-mode select,
+body.admin-dark-mode textarea {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+/* KPI Sparkline Hover Motion */
+.kpi-metric-card canvas {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kpi-metric-card:hover canvas {
+    transform: scaleY(1.08) translateX(2px);
+}

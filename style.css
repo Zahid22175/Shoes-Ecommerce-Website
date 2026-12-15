@@ -1,0 +1,661 @@
+/* ========== HOME SECTION CSS ========== */
+
+/*  SCROLLBAR */
+html,
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: clip;
+    max-width: 100vw;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f4f4f5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ea580c;
+    border-radius: 9999px;
+}
+
+/* SLOW 4-DIRECTIONAL SCROLL */
+@keyframes slowSlideFromLeft {
+    0% {
+        opacity: 0;
+        transform: translate3d(-115px, 0, 0) scale(0.97);
+    }
+
+    60% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes slowSlideFromRight {
+    0% {
+        opacity: 0;
+        transform: translate3d(115px, 0, 0) scale(0.97);
+    }
+
+    60% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes slowSlideFromTop {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, -100px, 0) scale(0.97);
+    }
+
+    60% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes slowSlideFromBottom {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 100px, 0) scale(0.97);
+    }
+
+    60% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes cardLightSweep {
+    0% {
+        transform: translateX(-145%) skewX(-20deg);
+    }
+
+    100% {
+        transform: translateX(250%) skewX(-20deg);
+    }
+}
+
+/* CATEGORY CARDS SLOW ANIMATIONS & HOVER MOTION */
+.cat-slider-card {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.cat-slider-card.slide-from-left {
+    animation: slowSlideFromLeft 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--cat-index, 0) * 180ms);
+}
+
+.cat-slider-card.slide-from-top {
+    animation: slowSlideFromTop 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--cat-index, 0) * 180ms);
+}
+
+.cat-slider-card.slide-from-right {
+    animation: slowSlideFromRight 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--cat-index, 0) * 180ms);
+}
+
+.cat-slider-card.slide-from-bottom {
+    animation: slowSlideFromBottom 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--cat-index, 0) * 180ms);
+}
+
+.cat-slider-card:hover .card-shine-beam {
+    animation: cardLightSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* FEATURED PRODUCT CARDS SLOW 4-WAY ANIMATIONS & HOVER */
+.featured-card-pro {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.featured-card-pro.row-slide-left {
+    animation: slowSlideFromLeft 1.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--row-col, 0) * 180ms);
+}
+
+.featured-card-pro.row-slide-right {
+    animation: slowSlideFromRight 1.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--row-col, 0) * 180ms);
+}
+
+.featured-card-pro.row-slide-top {
+    animation: slowSlideFromTop 1.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--row-col, 0) * 180ms);
+}
+
+.featured-card-pro.row-slide-bottom {
+    animation: slowSlideFromBottom 1.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--row-col, 0) * 180ms);
+}
+
+.featured-card-pro:hover .card-shine-beam {
+    animation: cardLightSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* BLOG CARDS SLOW ANIMATIONS */
+.blog-card-wait {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.blog-card-wait.is-blog-visible {
+    animation: slowSlideFromLeft 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--blog-index, 0) * 180ms);
+}
+
+.blog-card-pro:hover .blog-img-shine {
+    animation: cardLightSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ARCHIVE VAULT SLOW ANIMATIONS */
+@keyframes vaultSpecPop {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vault-anim-wait {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.vault-left-enter.is-vault-shown {
+    animation: slowSlideFromLeft 1.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.vault-right-enter.is-vault-shown {
+    animation: slowSlideFromRight 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
+}
+
+.vault-spec-animate {
+    animation: vaultSpecPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* LEFT-TO-RIGHT MOBILE DRAWER & QUICK VIEW MODAL STYLES */
+.stride-left-drawer {
+    transform: translateX(-100%) !important;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.stride-left-drawer.is-drawer-open {
+    transform: translateX(0) !important;
+}
+
+#quick-view-modal {
+    overscroll-behavior: contain;
+}
+
+@media (max-width: 380px) {
+    .hero-shoe-frame {
+        height: 15rem;
+    }
+
+    .archive-shoe-frame {
+        height: 13.5rem;
+    }
+}
+
+@media (min-width: 1920px) {
+    .stride-container-xl {
+        max-width: 90rem;
+    }
+}
+
+/* Home Section CSS End */
+
+/* ========== ABOUT SECTION CSS ========== */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f4f4f5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ea580c;
+    border-radius: 9999px;
+}
+
+@keyframes strideFloat {
+
+    0%,
+    100% {
+        transform: translateY(0px) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(-1.5deg);
+    }
+}
+
+@keyframes aboutSlideLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-70px);
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes aboutSlideRight {
+    0% {
+        opacity: 0;
+        transform: translateX(70px);
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.stride-hero-shoe {
+    animation: strideFloat 4.8s ease-in-out infinite;
+}
+
+.about-reveal-card {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.about-reveal-card.anim-left {
+    animation: aboutSlideLeft 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--idx, 0) * 100ms);
+}
+
+.about-reveal-card.anim-right {
+    animation: aboutSlideRight 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--idx, 0) * 100ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .stride-hero-shoe,
+    .about-reveal-card {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* About Section CSS End  */
+
+/* ========== SHOP SECTION CSS ========== */
+html,
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 0px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f4f4f5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ea580c;
+    border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* PRODUCT CARD HOVER & SCROLL ANIMATION */
+#shop-products-grid>div:hover,
+#shop-products-grid>a:hover,
+#shop-products-grid .product-card:hover {
+    border-color: #ea580c !important;
+}
+
+@keyframes shopCardSlideLeft {
+    0% {
+        opacity: 0;
+        transform: translate3d(-36px, 0, 0);
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes shopCardSlideRight {
+    0% {
+        opacity: 0;
+        transform: translate3d(36px, 0, 0);
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@media (min-width: 768px) {
+    @keyframes shopCardSlideLeft {
+        0% {
+            opacity: 0;
+            transform: translate3d(-75px, 0, 0);
+        }
+
+        70% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    }
+
+    @keyframes shopCardSlideRight {
+        0% {
+            opacity: 0;
+            transform: translate3d(75px, 0, 0);
+        }
+
+        70% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    }
+}
+
+.shop-scroll-card {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.shop-scroll-card.animate-from-left {
+    animation: shopCardSlideLeft 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--shop-card-idx, 0) * 140ms);
+}
+
+.shop-scroll-card.animate-from-right {
+    animation: shopCardSlideRight 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--shop-card-idx, 0) * 140ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shop-scroll-card {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+
+/* CONTACT SECTION CSS */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f4f4f5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ea580c;
+    border-radius: 9999px;
+}
+
+@keyframes contactSlideLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes contactSlideRight {
+    0% {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.contact-anim-left {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.contact-anim-left.is-visible {
+    animation: contactSlideLeft 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--c-delay, 0) * 90ms);
+}
+
+.contact-anim-right {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.contact-anim-right.is-visible {
+    animation: contactSlideRight 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-anim-left,
+    .contact-anim-right {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+}
+
+
+/* BLOG SECTION CSS */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f4f4f5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ea580c;
+    border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+@keyframes blogCardLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-75px);
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes blogCardRight {
+    0% {
+        opacity: 0;
+        transform: translateX(75px);
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.blog-scroll-card {
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.blog-scroll-card.blog-in-left {
+    animation: blogCardLeft 2.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--blog-idx, 0) * 150ms);
+}
+
+.blog-scroll-card.blog-in-right {
+    animation: blogCardRight 2.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--blog-idx, 0) * 150ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blog-scroll-card {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Reader Modal Entrance */
+@keyframes modalProEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-pro-card {
+    animation: modalProEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Editorial Drop Cap on First Paragraph */
+.article-prose-body p:first-child::first-letter {
+    float: left;
+    font-size: 2.75rem;
+    line-height: 0.95;
+    font-weight: 900;
+    color: #ea580c;
+    padding-right: 0.65rem;
+    padding-top: 0.15rem;
+}
+
+
+/* ORDER SECTION CSS */
+html,
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: clip;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f4f4f5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ea580c;
+    border-radius: 9999px;
+}

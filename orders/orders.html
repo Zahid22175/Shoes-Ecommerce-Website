@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order History | STRIDE Footwear</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Shared Stylesheet -->
+  <link rel="stylesheet" href="../style.css" />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body class="min-h-screen flex flex-col bg-[#FAFAFA] text-zinc-900 antialiased 
+  selection:bg-orange-600 selection:text-white">
+
+  <!-- HERO BANNER -->
+  <header class="relative bg-[#F3F3F4] border-b border-zinc-200/90 overflow-hidden min-h-[360px]
+    sm:min-h-[450px] flex items-center">
+
+    <div class="pointer-events-none absolute inset-0 z-0">
+      <img src="../images/order.jpg" alt="Banner Img" class="w-full h-full object-cover 
+        object-right opacity-100" />
+
+      <div class="absolute inset-0 bg-gradient-to-b from-[#F3F3F4]/75 via-[#F3F3F4]/55 
+        to-transparent sm:bg-gradient-to-r sm:from-[#F3F3F4]/75 sm:via-[#F3F3F4]/35 sm:to-transparent">
+      </div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24">
+      <div class="max-w-lg space-y-4 sm:space-y-5">
+        <div class="space-y-2.5 sm:space-y-3">
+
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-extrabold text-zinc-800">
+            <a href="../index.html" class="hover:text-orange-600 transition">Home</a>
+            <span class="text-zinc-400">/</span>
+
+            <a href="../shop/shop.html" class="hover:text-orange-600 transition">Shop</a>
+            <span class="text-zinc-400">/</span>
+            <span class="text-orange-600 font-black">Order History</span>
+          </nav>
+
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-orange-200 
+              text-orange-600 text-[10px] font-black uppercase tracking-widest shadow-2xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-orange-600 animate-pulse"></span>
+              <span>Live Dispatch &amp; Receipts</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-zinc-950 uppercase">
+            ORDER <span class="text-orange-600">HISTORY</span>
+          </h1>
+
+          <p class="text-zinc-800 font-semibold text-xs sm:text-sm leading-relaxed">
+            Track every STRIDE footwear pair from dispatch to doorstep, view item breakdowns, and inspect purchase
+            details.
+          </p>
+        </div>
+
+        <div class="pt-1">
+          <a href="../shop/shop.html" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl
+            bg-orange-600 hover:bg-orange-500 text-white text-xs font-black uppercase tracking-widest shadow-lg 
+            shadow-orange-600/25 transition">
+            <span>Continue Shopping</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN ORDER OVERVIEW & FEED -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- SUMMARY CARDS SIDEBAR -->
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[10px] font-black uppercase tracking-widest text-zinc-500">Order Overview</span>
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold text-orange-600">
+            <span class="w-1.5 h-1.5 rounded-full bg-orange-600 animate-pulse"></span>
+            Live
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
+
+          <!-- Total Orders -->
+          <button type="button" data-quick-filter="all" class="summary-stat-card w-full text-left bg-white
+            hover:border-orange-400 rounded-2xl border border-zinc-200/85 px-3.5 py-3 shadow-2xs transition 
+            cursor-pointer flex items-center justify-between gap-2.5">
+
+            <div class="min-w-0">
+              <span class="text-[9px] font-black uppercase tracking-wider text-zinc-400 block truncate">
+                Total Orders </span>
+
+              <p id="stat-total-orders" class="text-xl sm:text-2xl font-black text-zinc-950 mt-0.5 leading-tight">0</p>
+              <span class="text-[10px] font-medium text-zinc-500 block truncate">All placed orders</span>
+            </div>
+
+            <div class="w-9 h-9 rounded-xl bg-zinc-950 text-white flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+          </button>
+
+          <!-- In Progress -->
+          <button type="button" data-quick-filter="in_progress" class="summary-stat-card w-full text-left bg-white 
+            hover:border-orange-400 rounded-2xl border border-zinc-200/85 px-3.5 py-3 shadow-2xs transition 
+            cursor-pointer flex items-center justify-between gap-2.5">
+
+            <div class="min-w-0">
+              <span class="text-[9px] font-black uppercase tracking-wider text-zinc-400 block truncate">
+                In Progress</span>
+
+              <p id="stat-in-progress" class="text-xl sm:text-2xl font-black text-orange-600 mt-0.5 leading-tight">0</p>
+              <span class="text-[10px] font-medium text-zinc-500 block truncate">Pending &amp; shipped</span>
+            </div>
+
+            <div
+              class="w-9 h-9 rounded-xl bg-orange-50 text-orange-600 border border-orange-200/80 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </button>
+
+          <!-- Delivered -->
+          <button type="button" data-quick-filter="delivered" class="summary-stat-card w-full text-left bg-white 
+            hover:border-emerald-400 rounded-2xl border border-zinc-200/85 px-3.5 py-3 shadow-2xs transition
+            cursor-pointer flex items-center justify-between gap-2.5">
+
+            <div class="min-w-0">
+              <span class="text-[9px] font-black uppercase tracking-wider text-zinc-400 block truncate">Delivered</span>
+              <p id="stat-delivered" class="text-xl sm:text-2xl font-black text-emerald-600 mt-0.5 leading-tight">0</p>
+              <span class="text-[10px] font-medium text-zinc-500 block truncate">Completed orders</span>
+            </div>
+
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 
+              flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+          </button>
+
+          <!-- Returns -->
+          <button type="button" data-quick-filter="returns" class="summary-stat-card w-full text-left bg-white 
+            hover:border-red-300 rounded-2xl border border-zinc-200/85 px-3.5 py-3 shadow-2xs transition
+            cursor-pointer flex items-center justify-between gap-2.5">
+
+            <div class="min-w-0">
+              <span class="text-[9px] font-black uppercase tracking-wider text-zinc-400 block truncate">Returns</span>
+              <p id="stat-returns" class="text-xl sm:text-2xl font-black text-zinc-950 mt-0.5 leading-tight">0</p>
+              <span class="text-[10px] font-medium text-zinc-500 block truncate">Returned / cancelled</span>
+            </div>
+
+            <div class="w-9 h-9 rounded-xl bg-red-50 text-red-600 border border-red-200/80 flex 
+              items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+              </svg>
+            </div>
+          </button>
+        </div>
+      </aside>
+
+      <!-- ORDER CARDS FEED -->
+      <section class="lg:col-span-9 space-y-5 min-w-0">
+        <div id="orders-toolbar" class="hidden bg-white rounded-2xl border border-zinc-200/85 px-3.5 
+          py-2.5 shadow-2xs flex flex-col xl:flex-row xl:items-center xl:flex-nowrap justify-between gap-3">
+
+          <div id="orders-status-tabs" class="flex items-center gap-1 overflow-x-auto pb-1 xl:pb-0 min-w-0">
+            <button type="button" data-filter="all" class="order-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] 
+              font-extrabold border-b-2 border-orange-600 text-orange-600 bg-orange-50/60 transition
+              cursor-pointer shrink-0 whitespace-nowrap">
+              All orders <span id="count-all" class="ml-0.5 text-[10px] font-bold opacity-80">00</span>
+            </button>
+
+            <button type="button" data-filter="pending" class="order-tab-btn px-2.5 py-1.5 rounded-lg text-[11px]
+              font-bold border-b-2 border-transparent text-zinc-500 hover:text-zinc-900 transition 
+              cursor-pointer shrink-0 whitespace-nowrap">
+              Pending <span id="count-pending" class="ml-0.5 text-[10px] opacity-70">00</span>
+            </button>
+
+            <button type="button" data-filter="processing" class="order-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] 
+              font-bold border-b-2 border-transparent text-zinc-500 hover:text-zinc-900 transition 
+              cursor-pointer shrink-0 whitespace-nowrap">
+              Processing <span id="count-processing" class="ml-0.5 text-[10px] opacity-70">00</span>
+            </button>
+
+            <button type="button" data-filter="shipped" class="order-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] 
+              font-bold border-b-2 border-transparent text-zinc-500 hover:text-zinc-900 transition 
+              cursor-pointer shrink-0 whitespace-nowrap">
+              Shipped <span id="count-shipped" class="ml-0.5 text-[10px] opacity-70">00</span>
+            </button>
+
+            <button type="button" data-filter="delivered" class="order-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] 
+              font-bold border-b-2 border-transparent text-zinc-500 hover:text-zinc-900 transition 
+              cursor-pointer shrink-0 whitespace-nowrap">
+              Delivered <span id="count-delivered" class="ml-0.5 text-[10px] opacity-70">00</span>
+            </button>
+
+            <button type="button" data-filter="cancelled" class="order-tab-btn px-2.5 py-1.5 rounded-lg text-[11px] 
+              font-bold border-b-2 border-transparent text-zinc-500 hover:text-zinc-900 transition 
+              cursor-pointer shrink-0 whitespace-nowrap">
+              Cancelled <span id="count-cancelled" class="ml-0.5 text-[10px] opacity-70">00</span>
+            </button>
+          </div>
+
+          <div class="relative w-full xl:w-56 shrink-0">
+            <input id="orders-search-input" type="search" placeholder="Search order or product..."
+              aria-label="Search order or product" class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-zinc-50
+              focus:bg-white border border-zinc-200 focus:border-orange-500 text-xs font-semibold 
+              text-zinc-900 placeholder:text-zinc-400 focus:outline-none transition" />
+
+            <svg class="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="orders-container" class="space-y-4">
+          <div class="bg-white p-14 rounded-3xl border border-zinc-200/85 text-center shadow-2xs">
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl 
+              bg-orange-50 text-orange-600 mb-3">
+
+              <div class="w-5 h-5 border-2 border-orange-600 border-t-transparent rounded-full animate-spin"></div>
+            </div>
+            <p class="text-zinc-950 font-black text-sm">Loading your order history...</p>
+            <p class="text-zinc-400 text-xs mt-1">Connecting live with Firestore</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ORDER DETAILS MODAL -->
+  <div id="order-details-modal" class="hidden fixed inset-0 z-[9999] bg-zinc-950/60 backdrop-blur-xs items-center
+     justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="details-modal-title">
+
+    <div id="order-details-box" class="bg-white w-full max-w-2xl max-h-[88vh] rounded-3xl border border-zinc-200
+       shadow-2xl overflow-hidden flex flex-col">
+    </div>
+  </div>
+
+  <!-- LIVE TRACK ORDER MODAL -->
+  <div id="order-track-modal" class="hidden fixed inset-0 z-[9999] bg-zinc-950/60 backdrop-blur-xs 
+    items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="track-modal-title">
+
+    <div id="order-track-box" class="bg-white w-full max-w-lg max-h-[88vh] rounded-3xl border 
+    border-zinc-200 shadow-2xl overflow-hidden flex flex-col">
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div id="stride-footer" class="mt-auto"></div>
+
+  <script type="module" src="../common.js"></script>
+  <script type="module" src="orders.js"></script>
+</body>
+
+</html>

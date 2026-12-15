@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Journal &amp; Stories | STRIDE Footwear</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Global Custom Stylesheet -->
+    <link rel="stylesheet" href="../style.css" />
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body class="bg-[#FAFAFA] text-zinc-900 antialiased selection:bg-orange-600 selection:text-white overflow-x-clip">
+
+    <!-- HERO BANNER -->
+    <section class="relative w-full min-h-[380px] sm:min-h-[450px] lg:min-h-[520px] bg-zinc-950 text-white border-b 
+        border-zinc-800 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] overflow-hidden flex items-center">
+
+        <img src="../images/blog/blog.jpg" alt="STRIDE Journal Banner" class="absolute inset-0 w-full h-full 
+            object-cover object-right sm:object-center select-none pointer-events-none" />
+
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/90
+             via-black/65 sm:via-black/45 to-transparent">
+        </div>
+
+        <div class="pointer-events-none absolute inset-0 shadow-[inset_0_0_70px_rgba(0,0,0,0.55)]"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+            <div class="max-w-xl space-y-3.5 sm:space-y-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex items-center gap-2 text-xs font-bold text-zinc-400">
+                        <a href="../index.html" class="hover:text-orange-400 transition">Home</a>
+                        <span>/</span>
+                        <span class="text-white font-black uppercase tracking-wider">Journal</span>
+                    </div>
+
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-600/15 border
+                         border-orange-500/40 text-orange-400 text-[10px] font-black uppercase tracking-widest">
+                        <span class="w-1.5 h-1.5 rounded-full bg-orange-500 animate-ping"></span>
+                        STRIDE Journal &bull; Footwear Guides
+                    </span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-black text-white
+                     tracking-tight leading-[1.04] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+                    STORIES, FIT &amp; <br />
+                    <span class="text-orange-500">ROTATION NOTES.</span>
+                </h1>
+
+                <p class="text-xs sm:text-sm lg:text-base text-zinc-300 font-medium leading-relaxed
+                    max-w-md drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
+                    Explore sneaker care routines, EU sizing guides, street styling tips, and cushioning breakdowns
+                    written for everyday wearers.
+                </p>
+
+                <div class="pt-1 flex flex-wrap items-center gap-3">
+                    <a href="#blog-articles-grid" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl 
+                         bg-orange-600 hover:bg-orange-500 text-white text-xs font-black uppercase tracking-widest
+                         transition shadow-lg shadow-orange-600/30">
+                        <span>Read Latest Guides</span>
+                        <span>&darr;</span>
+                    </a>
+
+                    <a href="../shop/shop.html" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl 
+                         bg-white/10 hover:bg-white/15 text-white border border-white/15 text-xs font-black uppercase
+                         tracking-widest backdrop-blur-xs transition">
+                        <span>Shop Featured Pairs</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTER BAR & ARTICLES GRID -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <div class="bg-white rounded-3xl border border-zinc-200/80 p-4 sm:p-5 shadow-sm mb-10
+             flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+
+            <div id="blog-category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 xl:pb-0">
+                <button type="button" data-blog-category="All" class="blog-filter-btn shrink-0 px-4 py-2.5 rounded-xl
+                    text-xs font-black uppercase tracking-wider border border-orange-600 bg-orange-600 text-white
+                    shadow-md shadow-orange-600/25 transition cursor-pointer">
+                    All Stories
+                </button>
+
+                <button type="button" data-blog-category="Sneaker Care" class="blog-filter-btn shrink-0 px-4 py-2.5 
+                    rounded-xl text-xs font-black uppercase tracking-wider border border-zinc-200 bg-zinc-50
+                    text-zinc-700 hover:border-orange-500 hover:text-orange-600 transition cursor-pointer">
+                    Sneaker Care
+                </button>
+
+                <button type="button" data-blog-category="Sizing Guide" class="blog-filter-btn shrink-0 px-4 py-2.5
+                    rounded-xl text-xs font-black uppercase tracking-wider border border-zinc-200 bg-zinc-50
+                    text-zinc-700 hover:border-orange-500 hover:text-orange-600 transition cursor-pointer">
+                    Sizing Guide
+                </button>
+
+                <button type="button" data-blog-category="Street Style" class="blog-filter-btn shrink-0 px-4 py-2.5 
+                    rounded-xl text-xs font-black uppercase tracking-wider border border-zinc-200 bg-zinc-50 
+                    text-zinc-700 hover:border-orange-500 hover:text-orange-600 transition cursor-pointer">
+                    Street Style
+                </button>
+
+                <button type="button" data-blog-category="Performance" class="blog-filter-btn shrink-0 px-4 py-2.5 
+                    rounded-xl text-xs font-black uppercase tracking-wider border border-zinc-200 bg-zinc-50
+                    text-zinc-700 hover:border-orange-500 hover:text-orange-600 transition cursor-pointer">
+                    Performance
+                </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 w-full xl:w-auto">
+                <span id="blog-results-count" class="text-[11px] font-black uppercase 
+                    tracking-wider text-zinc-400 shrink-0 px-1">
+                    6 Stories </span>
+
+                <div class="relative w-full sm:w-80 shrink-0">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-zinc-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </span>
+
+                    <input type="text" id="blog-search-input" placeholder="Search articles or topics..." class="w-full 
+                         bg-zinc-50 text-zinc-900 placeholder-zinc-400 border border-zinc-200 rounded-xl pl-10 pr-4
+                         py-2.5 text-xs font-bold focus:bg-white focus:border-orange-600 focus:ring-2 
+                         focus:ring-orange-600/15 focus:outline-none transition" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Articles Grid -->
+        <div id="blog-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </main>
+
+    <!-- ARTICLE READER MODAL -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-zinc-950/80 
+        backdrop-blur-md p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true"
+        aria-labelledby="article-modal-title">
+
+        <div class="modal-pro-card bg-white rounded-[2.25rem] max-w-3xl w-full relative 
+            shadow-[0_35px_100px_rgba(0,0,0,0.45)] border border-zinc-200/90 max-h-[90vh] flex flex-col 
+            overflow-hidden my-auto">
+
+            <!-- Reader Top Bar -->
+            <div class="sticky top-0 z-30 flex items-center justify-between gap-3 px-5 sm:px-8 
+                py-4 bg-zinc-950 text-white border-b border-white/10">
+
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse shrink-0"></span>
+                    <span class="text-[10px] sm:text-[11px] font-black 
+                        uppercase tracking-[0.2em] text-zinc-300 truncate">
+                        STRIDE Editorial Reader
+                    </span>
+
+                    <span id="article-read-percent" class="hidden sm:inline-flex px-2.5 py-0.5 rounded-full bg-white/10 
+                        text-orange-400 text-[10px] font-black">
+                        0% </span>
+                </div>
+
+                <button type="button" id="close-article-modal-btn" aria-label="Close article" class="w-9 h-9 sm:w-10 
+                    sm:h-10 shrink-0 rounded-full bg-white/10 hover:bg-orange-600 text-white flex items-center 
+                    justify-center text-sm font-black transition-all duration-200 cursor-pointer">
+                    &#10005;
+                </button>
+            </div>
+
+            <!-- Reading Progress Bar -->
+            <div class="w-full h-1 bg-zinc-200 shrink-0">
+                <div id="article-read-progress" class="h-full w-0 bg-gradient-to-r from-orange-600 via-orange-500 
+                    to-amber-400 transition-all duration-150">
+                </div>
+            </div>
+
+            <!-- Scrollable Article Body -->
+            <div id="article-modal-body" class="p-5 sm:p-8 overflow-y-auto space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER CONTAINER -->
+    <div id="stride-footer"></div>
+
+    <!-- SCRIPTS -->
+    <script type="module" src="../common.js"></script>
+    <script type="module" src="./blog.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STRIDE Admin | Customers Management</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Shared Admin Stylesheet -->
+    <link rel="stylesheet" href="../style.css" />
+
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind Brand Color Tokens -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ["Plus Jakarta Sans", "sans-serif"] },
+                    colors: {
+                        brand: {
+                            50: "var(--brand-50, #fff7ed)",
+                            100: "var(--brand-100, #ffedd5)",
+                            400: "var(--brand-400, #fb923c)",
+                            500: "var(--brand-500, #f97316)",
+                            600: "var(--brand-600, #ea580c)",
+                            700: "var(--brand-700, #c2410c)"
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Page-Specific Overrides -->
+    <style>
+        header.header-dark-surface #top-quick-search {
+            color: #f8fafc !important;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-orange-600 
+    selection:text-white h-screen overflow-hidden">
+
+    <div id="admin-shell" class="w-full h-full flex overflow-hidden transition-all duration-300">
+
+        <!-- MOBILE SIDEBAR -->
+        <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-slate-950/60 z-30 hidden lg:hidden"></div>
+
+        <!-- NAVIGATION SIDEBAR -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-[#0f172a] text-white transform
+            -translate-x-full transition-all duration-300 ease-in-out lg:translate-x-0 lg:static
+            lg:inset-0 flex flex-col justify-between shrink-0 border-r border-slate-800">
+            <div class="overflow-y-auto overflow-x-hidden flex-1">
+
+                <div class="h-16 px-4 flex items-center justify-between border-b border-slate-800/90">
+
+                    <a href="../admin.html" class="flex items-center gap-2.5 text-xl font-extrabold
+                         tracking-tight min-w-0">
+
+                        <span class="w-9 h-9 rounded-xl bg-brand-500 text-white flex items-center
+                            justify-center shadow-sm shadow-brand-500/30 shrink-0">
+                            <i class="fa-solid fa-shoe-prints text-sm"></i>
+                        </span>
+
+                        <span class="sidebar-brand-text whitespace-nowrap">
+                            STR <span class="text-brand-500"> IDE </span></span>
+                    </a>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" id="desktop-collapse-sidebar-btn" class="hidden lg:flex w-8 h-8 
+                            rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white 
+                            items-center justify-center transition cursor-pointer" title="Collapse Sidebar"
+                            aria-label="Collapse sidebar">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+
+                        <button type="button" id="close-mobile-drawer-btn" class="lg:hidden text-slate-400 
+                            hover:text-white p-1" aria-label="Close menu">
+                            <i class="fa-solid fa-xmark text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="px-3.5 py-5 space-y-1">
+                    <p class="sidebar-section-label px-3 pb-1.5 text-[10px] font-bold uppercase 
+                        tracking-widest text-slate-400 whitespace-nowrap">
+                        Store Management
+                    </p>
+
+                    <a href="../admin.html" class="sidebar-nav-item w-full flex items-center justify-between px-3.5 
+                        py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white 
+                        transition">
+
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-chart-pie w-4 text-center shrink-0"></i>
+                            <span class="sidebar-item-label whitespace-nowrap">Overview</span>
+                        </span>
+                    </a>
+
+                    <a href="../products/products.html" class="sidebar-nav-item w-full flex items-center justify-between
+                        px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80
+                        hover:text-white transition">
+
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-box-open w-4 text-center shrink-0"></i>
+                            <span class="sidebar-item-label whitespace-nowrap">Shoes &amp; Inventory</span>
+                        </span>
+                    </a>
+
+                    <a href="../orders/orders.html" class="sidebar-nav-item w-full flex items-center justify-between 
+                        px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80
+                        hover:text-white transition">
+
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-cart-shopping w-4 text-center shrink-0"></i>
+                            <span class="sidebar-item-label whitespace-nowrap">Orders</span>
+                        </span>
+
+                        <span id="badge-orders-count" class="sidebar-badge bg-brand-500 text-white text-xs font-bold
+                            px-2 py-0.5 rounded-full">0</span>
+                    </a>
+
+                    <p class="sidebar-section-label px-3 pt-4 pb-1.5 text-[10px] font-bold uppercase
+                        tracking-widest text-slate-400 whitespace-nowrap">
+                        Users &amp; Support
+                    </p>
+
+                    <a href="./customers.html" class="sidebar-nav-item w-full flex items-center justify-between
+                         px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-brand-500 text-white shadow-sm transition">
+
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-users w-4 text-center shrink-0"></i>
+                            <span class="sidebar-item-label whitespace-nowrap">Customers</span>
+                        </span>
+                    </a>
+
+                    <a href="../messages/messages.html" class="sidebar-nav-item w-full flex items-center justify-between
+                        px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80
+                        hover:text-white transition">
+
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope w-4 text-center shrink-0"></i>
+                            <span class="sidebar-item-label whitespace-nowrap">Messages</span>
+                        </span>
+
+                        <span id="badge-messages-count" class="sidebar-badge bg-brand-500 text-white text-xs 
+                            font-bold px-2 py-0.5 rounded-full">0</span>
+                    </a>
+
+                    <p class="sidebar-section-label px-3 pt-4 pb-1.5 text-[10px] font-bold
+                        uppercase tracking-widest text-slate-400 whitespace-nowrap">
+                        Engagement </p>
+
+
+                    <a href="../coupons/coupons.html" class="sidebar-nav-item w-full flex items-center justify-between 
+                        px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80
+                        hover:text-white transition">
+
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-ticket w-4 text-center shrink-0"></i>
+                            <span class="sidebar-item-label whitespace-nowrap">Promo Codes</span>
+                        </span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Sidebar Bottom Logout -->
+            <div class="p-3.5 border-t border-slate-800 overflow-hidden">
+                <button type="button" id="admin-logout-btn" class="sidebar-nav-item w-full flex items-center
+                    gap-2.5 px-3.5 py-2 rounded-xl text-sm font-medium text-rose-400 hover:bg-slate-800/70 
+                    transition cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket w-4 text-center shrink-0"></i>
+                    <span class="sidebar-item-label whitespace-nowrap">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- INITIAL CUSTOMERS LOADER -->
+        <div id="admin-loader" class="flex-1 min-w-0 flex flex-col items-center justify-center
+            h-full bg-slate-100 px-4">
+
+            <div class="flex flex-col items-center gap-3.5 text-center">
+                <i class="fa-solid fa-spinner fa-spin text-4xl text-brand-500"></i>
+                <p class="text-sm font-bold text-slate-600 tracking-wide">Loading customers...</p>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT WRAPPER -->
+        <div id="admin-main" class="flex-1 min-w-0 flex flex-col h-full overflow-y-auto overflow-x-hidden hidden">
+
+            <!-- TOP STICKY HEADER -->
+            <header id="admin-top-header" class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b 
+                border-slate-200/90 px-4 sm:px-7 py-3 shrink-0 transition-colors">
+
+                <div id="admin-header-inner" class="max-w-[1440px] mx-auto flex flex-col gap-2.5 transition-all">
+                    <div class="flex items-center justify-between gap-3">
+
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <button type="button" id="open-mobile-drawer-btn" class="lg:hidden w-9 h-9 rounded-xl 
+                                bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center 
+                                shrink-0 transition" aria-label="Open menu">
+                                <i class="fa-solid fa-bars text-sm"></i>
+                            </button>
+
+                            <button type="button" id="desktop-expand-sidebar-btn" class="hidden w-9 h-9 rounded-xl 
+                                bg-slate-100 hover:bg-slate-200 text-slate-700 items-center justify-center shrink-0
+                                transition cursor-pointer" title="Expand Sidebar" aria-label="Expand sidebar">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+
+                            <div class="min-w-0">
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-brand-500 
+                                    hidden sm:block"> STRIDE Users </p>
+
+                                <h1 id="admin-page-title" class="text-lg sm:text-xl font-extrabold
+                                    text-slate-900 tracking-tight truncate">
+                                    Customers Management
+                                </h1>
+                            </div>
+                        </div>
+
+                        <!-- Quick Navigation -->
+                        <nav id="header-quick-pills" class="hidden items-center gap-1 bg-slate-100/90 p-1 
+                            rounded-xl border border-slate-200/60">
+
+                            <a href="../admin.html" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold
+                                text-slate-600 hover:text-slate-900 transition">Analytics</a>
+
+                            <a href="../products/products.html" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold 
+                                text-slate-600 hover:text-slate-900 transition">Inventory</a>
+
+                            <a href="../orders/orders.html" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold
+                                text-slate-600 hover:text-slate-900 transition">Orders</a>
+
+                            <a href="../messages/messages.html" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold
+                                text-slate-600 hover:text-slate-900 transition">Messages</a>
+                        </nav>
+
+                        <!-- Quick Search, Alerts, Admin Profile & Customizer Gear -->
+                        <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+                            <div class="hidden lg:flex items-center bg-slate-100 px-3.5 py-1.5 rounded-xl
+                                border border-slate-200/70 focus-within:border-brand-500 focus-within:bg-white 
+                                transition">
+
+                                <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs mr-2"></i>
+                                <input type="text" id="top-quick-search" placeholder="Search customer..." class="bg-transparent 
+                                    text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none 
+                                    w-48 xl:w-56" />
+                            </div>
+
+                            <a href="../messages/messages.html" class="relative w-9 h-9 rounded-xl bg-slate-100/80 
+                                hover:bg-slate-200/70 text-slate-600 hover:text-brand-600 flex items-center 
+                                justify-center transition" title="Customer Messages">
+                                <i class="fa-regular fa-bell text-sm"></i>
+                                <span id="header-alert-dot" class="hidden absolute top-2 right-2 w-2 h-2 rounded-full 
+                                    bg-brand-500 ring-2 ring-white"></span>
+                            </a>
+
+                            <!-- Admin Profile Dropdown -->
+                            <div class="relative flex items-center gap-2 pl-2 sm:pl-3 border-l border-slate-200">
+                                <button type="button" id="admin-profile-menu-btn" class="flex items-center
+                                    gap-2.5 text-left rounded-xl py-1 px-1.5 hover:bg-slate-100/80 transition 
+                                    cursor-pointer" aria-expanded="false" aria-haspopup="true">
+
+                                    <div id="header-admin-initials" class="w-9 h-9 rounded-full bg-brand-50 border 
+                                        border-brand-100 text-brand-600 flex items-center justify-center 
+                                        font-extrabold text-xs shrink-0"> ZH
+                                    </div>
+
+                                    <div class="hidden sm:block leading-tight">
+                                        <p id="header-admin-full-name" class="text-xs font-extrabold text-slate-900">
+                                            Zahid Hussain </p>
+
+                                        <p id="header-admin-role-label" class="text-[11px] font-medium
+                                             text-slate-500 mt-0.5"> Administrator </p>
+                                    </div>
+                                </button>
+
+                                <button type="button" id="header-settings-icon-btn" class="w-8 h-8 rounded-lg
+                                    hover:bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center
+                                    justify-center transition cursor-pointer" title="Theme & Layout Settings"
+                                    aria-label="Theme and layout settings">
+                                    <i class="fa-solid fa-gear text-base"></i>
+                                </button>
+
+                                <!-- Dropdown Menu -->
+                                <div id="admin-profile-dropdown" class="hidden absolute right-0 top-12 w-44 bg-white 
+                                    rounded-xl shadow-xl border border-slate-200 py-1.5 z-40">
+
+                                    <button type="button" id="profile-option-settings-btn" class="w-full flex
+                                        items-center gap-2.5 px-3.5 py-2 text-xs font-bold text-slate-700
+                                        hover:bg-slate-50 transition cursor-pointer">
+                                        <i class="fa-solid fa-gear text-slate-500 w-4 text-center"></i>
+                                        <span>Settings</span>
+                                    </button>
+
+                                    <button type="button" id="profile-option-logout-btn" class="w-full flex 
+                                        items-center gap-2.5 px-3.5 py-2 text-xs font-bold text-rose-600 
+                                        hover:bg-rose-50 transition cursor-pointer">
+                                        <i class="fa-solid fa-right-from-bracket w-4 text-center"></i>
+                                        <span>Logout</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Quick Navigation & Search -->
+                    <div class="flex md:hidden items-center justify-between gap-2 overflow-x-auto pb-0.5">
+                        <div class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl shrink-0">
+
+                            <a href="../admin.html" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold 
+                                text-slate-600 whitespace-nowrap">Analytics</a>
+
+                            <a href="../products/products.html" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold
+                                text-slate-600 whitespace-nowrap">Inventory</a>
+
+                            <a href="../orders/orders.html" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold 
+                                text-slate-600 whitespace-nowrap">Orders</a>
+
+                            <a href="../messages/messages.html" class="px-2.5 py-1 rounded-lg
+                                text-[11px] font-semibold text-slate-600 whitespace-nowrap">Messages</a>
+                        </div>
+
+                        <div class="flex items-center bg-slate-100 px-2.5 py-1.5 rounded-xl 
+                            flex-1 min-w-[130px] max-w-[200px]">
+
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 text-[11px] mr-1.5"></i>
+                            <input type="text" id="mobile-quick-search" placeholder="Search..."
+                                class="bg-transparent text-xs focus:outline-none w-full" />
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- MAIN CUSTOMERS BODY -->
+            <main id="admin-main-container" class="w-full max-w-[1440px] mx-auto
+                px-4 sm:px-7 py-6 space-y-5 transition-all">
+
+                <!-- CUSTOMERS LIST VIEW -->
+                <div id="customers-main-view" class="space-y-5">
+
+                    <!-- FILTERS, SEARCH & SUMMARY PILLS -->
+                    <section class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 
+                        shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
+                        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 flex-1">
+                            <div class="relative flex-1 min-w-[220px] sm:max-w-xs">
+
+                                <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs 
+                                    absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+
+                                <input type="text" id="customers-search-input" placeholder="Search name or email..."
+                                    class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60
+                                    focus:bg-white focus:border-brand-500 focus:outline-none text-xs sm:text-sm
+                                    text-slate-800 transition" />
+                            </div>
+
+                            <select id="customers-role-filter" class="border border-slate-200 rounded-xl px-3.5 py-2.5
+                                text-xs sm:text-sm font-semibold text-slate-700 bg-white focus:outline-none
+                                focus:border-brand-500 cursor-pointer">
+                                <option value="All">All Roles</option>
+                                <option value="user">Customers (user)</option>
+                                <option value="admin">Admins (admin)</option>
+                            </select>
+
+                            <select id="customers-status-filter" class="border border-slate-200 rounded-xl px-3.5 
+                                py-2.5 text-xs sm:text-sm font-semibold text-slate-700 bg-white focus:outline-none 
+                                focus:border-brand-500 cursor-pointer">
+                                <option value="All">All Statuses</option>
+                                <option value="active">Active</option>
+                                <option value="blocked">Blocked</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center gap-2.5 text-xs font-bold shrink-0">
+                            <span id="customers-total-pill" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700">
+                                0 Total </span>
+
+                            <span id="customers-active-pill" class="px-3 py-1.5 rounded-xl bg-emerald-50 
+                                text-emerald-700">0 Active</span>
+                        </div>
+                    </section>
+
+                    <!-- LIVE CUSTOMERS TABLE -->
+                    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50/90 border-b border-slate-200/80 
+                                        text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                        <th class="py-4 px-5">Customer</th>
+                                        <th class="py-4 px-4">Role</th>
+                                        <th class="py-4 px-4">Joined</th>
+                                        <th class="py-4 px-4">Orders &amp; Spend</th>
+                                        <th class="py-4 px-4">Status</th>
+                                        <th class="py-4 px-5 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customers-table-tbody" class="divide-y divide-slate-100 text-sm">
+                                    <tr>
+                                        <td colspan="6" class="py-10 text-center text-slate-400 text-xs">
+                                            Loading customers from Firestore...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- ADMIN ACCOUNT SETTING VIEW -->
+                <section id="setting-section" class="hidden space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Setting</h2>
+                        <div class="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+
+                            <button type="button" id="setting-breadcrumb-customers-btn"
+                                class="hover:text-brand-600 transition cursor-pointer">
+                                Customers
+                            </button>
+
+                            <span>&gt;</span>
+                            <span class="font-bold text-slate-800">Setting</span>
+                        </div>
+                    </div>
+
+                    <form id="general-settings-form" class="bg-white rounded-2xl p-6 sm:p-8 border 
+                        border-slate-200/80 shadow-xs space-y-6">
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                            <div class="lg:col-span-4 space-y-1">
+                                <h3 class="text-sm font-extrabold text-slate-900">General Information</h3>
+                                <p class="text-xs text-slate-500">Update administrator profile &amp; contact details</p>
+                            </div>
+
+                            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                                <div>
+                                    <label for="setting-first-name" class="block text-xs font-bold 
+                                        text-slate-700 mb-1.5"> First Name </label>
+
+                                    <input type="text" id="setting-first-name" value="Zahid" class="w-full rounded-xl
+                                        bg-slate-100/90 border border-transparent focus:bg-white 
+                                        focus:border-brand-500 px-4 py-2.5 text-sm font-medium text-slate-800
+                                        focus:outline-none transition" />
+                                </div>
+
+                                <div>
+                                    <label for="setting-last-name" class="block text-xs font-bold 
+                                        text-slate-700 mb-1.5">Last Name</label>
+
+                                    <input type="text" id="setting-last-name" value="Hussain" class="w-full 
+                                        rounded-xl bg-slate-100/90 border border-transparent focus:bg-white 
+                                        focus:border-brand-500 px-4 py-2.5 text-sm font-medium text-slate-800 
+                                        focus:outline-none transition" />
+                                </div>
+
+                                <div>
+                                    <label for="setting-address" class="block text-xs font-bold text-slate-700 
+                                        mb-1.5">Address</label>
+
+                                    <input type="text" id="setting-address" value="52 Davis Street, Buffalo, New York"
+                                        class="w-full rounded-xl bg-slate-100/90 border border-transparent 
+                                        focus:bg-white focus:border-brand-500 px-4 py-2.5 text-sm font-medium 
+                                        text-slate-800 focus:outline-none transition" />
+                                </div>
+
+                                <div>
+                                    <label for="setting-contact" class="block text-xs font-bold text-slate-700
+                                         mb-1.5">Contact</label>
+
+                                    <input type="text" id="setting-contact" value="+1 548 562 1023" class="w-full
+                                        rounded-xl bg-slate-100/90 border border-transparent focus:bg-white
+                                        focus:border-brand-500 px-4 py-2.5 text-sm font-medium text-slate-800 
+                                        focus:outline-none transition" />
+                                </div>
+
+                                <div>
+                                    <label for="setting-email" class="block text-xs font-bold text-slate-700
+                                         mb-1.5">Email</label>
+
+                                    <input type="email" id="setting-email" value="zahid.hussain@stride.com" class="w-full 
+                                        rounded-xl bg-slate-100/90 border border-transparent focus:bg-white
+                                        focus:border-brand-500 px-4 py-2.5 text-sm font-medium text-slate-800 
+                                        focus:outline-none transition" />
+                                </div>
+
+                                <div>
+                                    <label for="setting-role" class="block text-xs font-bold text-slate-700
+                                        mb-1.5">Role</label>
+
+                                    <input type="text" id="setting-role" value="Administrator" class="w-full 
+                                        rounded-xl bg-slate-100/90 border border-transparent focus:bg-white 
+                                        focus:border-brand-500 px-4 py-2.5 text-sm font-medium text-slate-800
+                                        focus:outline-none transition" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+                            <button type="button" id="setting-back-customers-btn" class="px-4 py-2.5 rounded-xl
+                                text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition
+                                cursor-pointer"> Back to Customers </button>
+
+                            <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-brand-500 
+                                hover:bg-brand-600 text-white shadow-sm transition cursor-pointer">
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- CUSTOMER DETAIL & ORDER HISTORY MODAL -->
+    <div id="customer-detail-modal" class="fixed inset-0 bg-slate-950/60 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border-2 border-brand-500
+            max-h-[90vh] overflow-y-auto">
+
+            <div class="flex items-start justify-between pb-4 mb-4 border-b border-slate-200">
+                <div>
+                    <p class="text-[10px] font-extrabold uppercase tracking-widest text-brand-500">Customer Profile</p>
+                    <h3 id="customer-modal-name" class="text-xl font-black text-slate-900 mt-0.5">Customer Name</h3>
+                </div>
+
+                <button type="button" id="close-customer-modal-btn" class="w-8 h-8 rounded-full bg-slate-100 
+                    hover:bg-slate-200 text-slate-600 font-bold cursor-pointer">&times;</button>
+            </div>
+
+            <div id="customer-modal-body" class="space-y-4 text-sm"></div>
+
+            <div class="pt-4 mt-5 border-t border-slate-200 flex items-center justify-end">
+                <button type="button" id="done-customer-modal-btn" class="px-4 py-2 rounded-xl text-xs 
+                    font-bold bg-brand-500 hover:bg-brand-600 text-white transition cursor-pointer">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- THEME & LAYOUT CUSTOMIZER DRAWER -->
+    <div id="customizer-backdrop" class="fixed inset-0 bg-slate-950/40 z-40 hidden"></div>
+    <aside id="customizer-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-[360px] bg-white shadow-2xl 
+        border-l border-slate-200 transform translate-x-full transition-transform duration-300 ease-in-out 
+        flex flex-col">
+
+        <div class="px-6 py-5 border-b border-slate-200/80 flex items-center justify-between shrink-0">
+            <h2 class="text-lg font-extrabold text-slate-900">Setting</h2>
+            <button type="button" id="close-customizer-drawer-btn" class="w-8 h-8 rounded-lg 
+                hover:bg-slate-100 text-slate-700 flex items-center justify-center transition cursor-pointer"
+                aria-label="Close settings drawer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div class="px-6 pt-4 pb-2 shrink-0">
+            <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl">
+                <button type="button" data-customizer-tab="theme-style-panel" class="customizer-tab-btn py-2
+                    rounded-lg text-xs font-bold bg-white text-brand-500 shadow-xs transition cursor-pointer">
+                    Theme Style
+                </button>
+
+                <button type="button" data-customizer-tab="theme-colors-panel" class="customizer-tab-btn py-2 
+                    rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer">
+                    Theme Colors
+                </button>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto px-6 py-4 space-y-6">
+
+            <!-- Theme Style -->
+            <div id="theme-style-panel" class="customizer-panel space-y-6">
+                <div class="pb-5 border-b border-slate-200/70 space-y-3">
+                    <p class="text-xs font-extrabold text-slate-800">Theme color mode:</p>
+                    <div class="flex items-center gap-3">
+
+                        <button type="button" data-pref-group="colorMode" data-pref-value="Light" class="pref-pill-btn
+                            inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-brand-500
+                            text-white shadow-xs transition cursor-pointer">
+
+                            <span class="pref-check w-4 h-4 rounded-full bg-white text-brand-500 
+                                flex items-center justify-center text-[10px]">
+                                <i class="fa-solid fa-check"></i>
+                            </span> <span>Light</span>
+                        </button>
+
+                        <button type="button" data-pref-group="colorMode" data-pref-value="Dark" class="pref-pill-btn
+                            inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-slate-100
+                            text-slate-800 hover:bg-slate-200/70 transition cursor-pointer">
+
+                            <span class="pref-check hidden w-4 h-4 rounded-full bg-white text-brand-500
+                                 items-center justify-center text-[10px]">
+                                <i class="fa-solid fa-check"></i>
+                            </span> <span>Dark</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pb-5 border-b border-slate-200/70 space-y-3">
+                    <p class="text-xs font-extrabold text-slate-800">Layout width style</p>
+                    <div class="flex items-center gap-3">
+
+                        <button type="button" data-pref-group="layoutWidth" data-pref-value="Full width" class="pref-pill-btn
+                            inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-brand-500
+                            text-white shadow-xs transition cursor-pointer">
+
+                            <span class="pref-check w-4 h-4 rounded-full bg-white text-brand-500 
+                                flex items-center justify-center text-[10px]">
+                                <i class="fa-solid fa-check"></i>
+                            </span> <span>Full width</span>
+                        </button>
+
+                        <button type="button" data-pref-group="layoutWidth" data-pref-value="Boxed" class="pref-pill-btn
+                            inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-slate-100
+                            text-slate-800 hover:bg-slate-200/70 transition cursor-pointer">
+
+                            <span class="pref-check hidden w-4 h-4 rounded-full bg-white text-brand-500 
+                                items-center justify-center text-[10px]">
+                                <i class="fa-solid fa-check"></i>
+                            </span> <span>Boxed</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pb-5 border-b border-slate-200/70 space-y-3">
+                    <p class="text-xs font-extrabold text-slate-800">Vertical &amp; Horizontal menu style</p>
+                    <div class="flex flex-wrap items-center gap-2">
+
+                        <button type="button" data-pref-group="menuStyle" data-pref-value="Menu click" class="pref-pill-btn
+                             inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-brand-500
+                              text-white shadow-xs transition cursor-pointer">
+
+                            <span class="pref-check w-4 h-4 rounded-full bg-white text-brand-500 
+                                flex items-center justify-center text-[10px] shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </span> <span>Menu click</span>
+                        </button>
+
+                        <button type="button" data-pref-group="menuStyle" data-pref-value="Icon hover" class="pref-pill-btn
+                            inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-slate-100
+                            text-slate-800 hover:bg-slate-200/70 transition cursor-pointer">
+
+                            <span class="pref-check hidden w-4 h-4 rounded-full bg-white text-brand-500
+                                 items-center justify-center text-[10px] shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </span> <span>Icon hover</span>
+                        </button>
+
+                        <button type="button" data-pref-group="menuStyle" data-pref-value="Icon default" class="pref-pill-btn
+                            inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold 
+                            bg-slate-100 text-slate-800 hover:bg-slate-200/70 transition cursor-pointer">
+
+                            <span class="pref-check hidden w-4 h-4 rounded-full bg-white text-brand-500 
+                                items-center justify-center text-[10px] shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </span> <span>Icon default</span>
+
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pb-5 border-b border-slate-200/70 space-y-3">
+                    <p class="text-xs font-extrabold text-slate-800">Menu position</p>
+                    <div class="flex items-center gap-3">
+
+                        <button type="button" data-pref-group="menuPosition" data-pref-value="Fixed" class="pref-pill-btn
+                            inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-brand-500
+                            text-white shadow-xs transition cursor-pointer">
+
+                            <span class="pref-check w-4 h-4 rounded-full bg-white text-brand-500
+                                 flex items-center justify-center text-[10px]">
+                                <i class="fa-solid fa-check"></i>
+                            </span> <span>Fixed</span>
+                        </button>
+
+                        <button type="button" data-pref-group="menuPosition" data-pref-value="Scrollable" class="pref-pill-btn 
+                            inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-slate-100
+                            text-slate-800 hover:bg-slate-200/70 transition cursor-pointer">
+
+                            <span class="pref-check hidden w-4 h-4 rounded-full bg-white text-brand-500
+                                 items-center justify-center text-[10px]">
+                                <i class="fa-solid fa-check"></i>
+                            </span> <span>Scrollable</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="text-xs font-extrabold text-slate-800">Header positions</p>
+                    <div class="flex items-center gap-3">
+
+                        <button type="button" data-pref-group="headerPosition" data-pref-value="Fixed" class="pref-pill-btn
+                            inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-brand-500
+                            text-white shadow-xs transition cursor-pointer">
+
+                            <span class="pref-check w-4 h-4 rounded-full bg-white text-brand-500
+                                 flex items-center justify-center text-[10px]">
+                                <i class="fa-solid fa-check"></i>
+                            </span> <span>Fixed</span>
+                        </button>
+
+                        <button type="button" data-pref-group="headerPosition" data-pref-value="Scrollable" class="pref-pill-btn
+                            inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-slate-100
+                            text-slate-800 hover:bg-slate-200/70 transition cursor-pointer">
+
+                            <span class="pref-check hidden w-4 h-4 rounded-full bg-white text-brand-500
+                                items-center justify-center text-[10px]">
+                                <i class="fa-solid fa-check"></i>
+                            </span> <span>Scrollable</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Theme Colors -->
+            <div id="theme-colors-panel" class="customizer-panel hidden space-y-5">
+                <div class="pb-5 border-b border-slate-200/70 space-y-3">
+                    <p class="text-xs font-extrabold text-slate-800">Menu Background color</p>
+                    <div class="flex items-center gap-3">
+
+                        <button type="button" data-color-group="menuBg" data-color-value="#ffffff"
+                            data-surface-tone="light" class="color-swatch-btn w-10 h-10 rounded-xl border 
+                            border-slate-200 bg-white flex items-center justify-center 
+                            transition cursor-pointer" title="Crisp White">
+                            <i class="fa-solid fa-check text-emerald-500 text-sm hidden"></i>
+                        </button>
+
+                        <button type="button" data-color-group="menuBg" data-color-value="#0f172a"
+                            data-surface-tone="dark" class="color-swatch-btn w-10 h-10 rounded-xl border
+                            border-slate-700 bg-[#0f172a] flex items-center justify-center
+                            transition cursor-pointer" title="Deep Slate Navy">
+                            <i class="fa-solid fa-check text-emerald-400 text-sm hidden"></i>
+                        </button>
+
+                        <button type="button" data-color-group="menuBg" data-color-value="#171717"
+                            data-surface-tone="dark" class="color-swatch-btn w-10 h-10 rounded-xl border 
+                            border-neutral-700 bg-[#171717] flex items-center justify-center
+                            transition cursor-pointer" title="Obsidian Black">
+                            <i class="fa-solid fa-check text-emerald-400 text-sm hidden"></i>
+                        </button>
+
+                        <button type="button" data-color-group="menuBg" data-color-value="#2b2438"
+                            data-surface-tone="dark" class="color-swatch-btn w-10 h-10 rounded-xl border 
+                            border-purple-900 bg-[#2b2438] flex items-center justify-center
+                            transition cursor-pointer" title="Dark Plum Charcoal">
+                            <i class="fa-solid fa-check text-emerald-400 text-sm hidden"></i>
+                        </button>
+                    </div>
+
+                    <p class="text-[11px] leading-relaxed text-slate-500">
+                        Note: If you want to change color Menu dynamically change from below Theme Primary color picker
+                    </p>
+                </div>
+
+                <div class="pb-5 border-b border-slate-200/70 space-y-3">
+                    <p class="text-xs font-extrabold text-slate-800">Header Background color</p>
+                    <div class="flex items-center gap-3">
+
+                        <button type="button" data-color-group="headerBg" data-color-value="#ffffff"
+                            data-surface-tone="light" class="color-swatch-btn w-10 h-10 rounded-xl border 
+                            border-slate-200 bg-white flex items-center justify-center 
+                            transition cursor-pointer" title="Pure White">
+                            <i class="fa-solid fa-check text-emerald-500 text-sm hidden"></i>
+                        </button>
+
+                        <button type="button" data-color-group="headerBg" data-color-value="#1b2638"
+                            data-surface-tone="dark" class="color-swatch-btn w-10 h-10 rounded-xl border
+                            border-slate-700 bg-[#1b2638] flex items-center justify-center
+                            transition cursor-pointer" title="Deep Slate Navy">
+                            <i class="fa-solid fa-check text-emerald-400 text-sm hidden"></i>
+                        </button>
+
+                        <button type="button" data-color-group="headerBg" data-color-value="#171717"
+                            data-surface-tone="dark" class="color-swatch-btn w-10 h-10 rounded-xl border
+                            border-neutral-700 bg-[#171717] flex items-center justify-center 
+                            transition cursor-pointer" title="Obsidian Black">
+                            <i class="fa-solid fa-check text-emerald-400 text-sm hidden"></i>
+                        </button>
+
+                        <button type="button" data-color-group="headerBg" data-color-value="#2b2438"
+                            data-surface-tone="dark" class="color-swatch-btn w-10 h-10 rounded-xl border
+                            border-purple-900 bg-[#2b2438] flex items-center justify-center
+                            transition cursor-pointer" title="Dark Plum Charcoal">
+                            <i class="fa-solid fa-check text-emerald-400 text-sm hidden"></i>
+                        </button>
+                    </div>
+
+                    <p class="text-[11px] leading-relaxed text-slate-500">
+                        Note: If you want to change color Header dynamically change from below Theme Primary color
+                        picker
+                    </p>
+                </div>
+
+                <div class="pb-5 border-b border-slate-200/70 space-y-3">
+                    <p class="text-xs font-extrabold text-slate-800">Theme Primary color</p>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button" data-color-group="primaryColor" data-color-value="#f97316" class="color-swatch-btn
+                            w-10 h-10 rounded-xl bg-[#f97316] flex items-center justify-center transition
+                            cursor-pointer" title="Stride Orange">
+                            <i class="fa-solid fa-check text-emerald-300 text-sm hidden"></i>
+                        </button>
+
+                        <button type="button" data-color-group="primaryColor" data-color-value="#2563eb" class="color-swatch-btn
+                            w-10 h-10 rounded-xl bg-[#2563eb] flex items-center justify-center
+                            transition cursor-pointer" title="Royal Blue">
+                            <i class="fa-solid fa-check text-white text-sm hidden"></i>
+                        </button>
+
+                        <button type="button" data-color-group="primaryColor" data-color-value="#2d958c" class="color-swatch-btn
+                            w-10 h-10 rounded-xl bg-[#2d958c] flex items-center justify-center
+                            transition cursor-pointer" title="Teal Green">
+                            <i class="fa-solid fa-check text-white text-sm hidden"></i>
+                        </button>
+
+                        <button type="button" data-color-group="primaryColor" data-color-value="#6d48c7" class="color-swatch-btn
+                            w-10 h-10 rounded-xl bg-[#6d48c7] flex items-center justify-center
+                            transition cursor-pointer" title="Royal Purple">
+                            <i class="fa-solid fa-check text-white text-sm hidden"></i>
+                        </button>
+
+                        <button type="button" data-color-group="primaryColor" data-color-value="#169868" class="color-swatch-btn 
+                            w-10 h-10 rounded-xl bg-[#169868] flex items-center justify-center
+                            transition cursor-pointer" title="Emerald Green">
+                            <i class="fa-solid fa-check text-white text-sm hidden"></i>
+                        </button>
+
+                        <label class="w-10 h-10 rounded-xl border border-slate-200 bg-white
+                            hover:bg-slate-50 flex items-center justify-center transition cursor-pointer"
+                            title="Custom Primary Color">
+                            <i class="fa-solid fa-palette text-blue-500 text-base"></i>
+                            <input type="color" id="custom-primary-color-input" value="#f97316" class="sr-only" />
+                        </label>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="text-xs font-extrabold text-slate-800">Theme Background color</p>
+                    <div class="flex flex-wrap items-center gap-2.5">
+
+                        <button type="button" data-color-group="themeBg" data-color-value="#f1f5f9"
+                            data-surface-tone="light" class="color-swatch-btn w-10 h-10 rounded-xl border 
+                            border-slate-200 bg-white flex items-center justify-center 
+                            transition cursor-pointer" title="Soft Light Canvas">
+                            <i class="fa-solid fa-check text-emerald-500 text-sm hidden"></i>
+                        </button>
+
+                        <button type="button" data-color-group="themeBg" data-color-value="#1d2738"
+                            data-surface-tone="dark" class="color-swatch-btn w-10 h-10 rounded-xl border 
+                            border-slate-700 bg-[#1d2738] flex items-center justify-center 
+                            transition cursor-pointer" title="Deep Navy Slate">
+                            <i class="fa-solid fa-check text-emerald-400 text-sm hidden"></i>
+                        </button>
+
+                        <button type="button" data-color-group="themeBg" data-color-value="#1c1d26"
+                            data-surface-tone="dark" class="color-swatch-btn w-10 h-10 rounded-xl border 
+                            border-slate-700 bg-[#1c1d26] flex items-center justify-center 
+                            transition cursor-pointer" title="Midnight Charcoal">
+                            <i class="fa-solid fa-check text-emerald-400 text-sm hidden"></i>
+                        </button>
+
+                        <button type="button" data-color-group="themeBg" data-color-value="#182220"
+                            data-surface-tone="dark" class="color-swatch-btn w-10 h-10 rounded-xl border 
+                            border-slate-700 bg-[#182220] flex items-center justify-center
+                            transition cursor-pointer" title="Forest Dark Slate">
+                            <i class="fa-solid fa-check text-emerald-400 text-sm hidden"></i>
+                        </button>
+
+                        <button type="button" data-color-group="themeBg" data-color-value="#181a20"
+                            data-surface-tone="dark" class="color-swatch-btn w-10 h-10 rounded-xl border 
+                            border-slate-700 bg-[#181a20] flex items-center justify-center
+                            transition cursor-pointer" title="Void Obsidian">
+                            <i class="fa-solid fa-check text-emerald-400 text-sm hidden"></i>
+                        </button>
+
+                        <label class="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50
+                            flex items-center justify-center transition cursor-pointer"
+                            title="Custom Theme Background">
+                            <i class="fa-solid fa-palette text-blue-500 text-base"></i>
+                            <input type="color" id="custom-theme-bg-input" value="#f1f5f9" class="sr-only" />
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 pt-3 shrink-0">
+            <button type="button" id="clear-all-customizer-btn" class="w-full py-3 rounded-xl bg-brand-500
+                hover:bg-brand-600 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                Clear all
+            </button>
+        </div>
+    </aside>
+
+    <!-- TOAST + SCRIPT -->
+    <div id="admin-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl 
+        shadow-lg text-xs font-bold bg-slate-900 text-white border-l-4 border-brand-500">
+    </div>
+
+    <script type="module" src="./customers.js"></script>
+</body>
+
+</html>
