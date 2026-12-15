@@ -86,3 +86,52 @@ Shoes-Ecommerce-Website/
     │   └── customers.js        # Real-time user management & spend analytics
     ├── coupons/                # Create & manage promotional discount codes
     └── messages/               # View & respond to customer contact submissions
+```
+
+---
+
+## 👨‍💻 Developer
+
+**Zahid Hussain**
+
+* GitHub: [View My GitHub Profile](https://github.com/zahid22175)
+* LinkedIn: [Connect on LinkedIn](https://www.linkedin.com/in/zahid-hussain-88035533a/)
+
+---
+
+## 🔥 Firebase Integration
+
+STRIDE Footwear uses Firebase services to power authentication and real-time store operations:
+
+* **Firebase Authentication** for customer registration, login, and password recovery.
+* **Cloud Firestore** for storing and syncing `products`, `orders`, `users`, `coupons`, `reviews`, and `messages`.
+* **Real-Time Listeners (`onSnapshot`)** for instant stock updates, order tracking, and admin dashboard metrics.
+* **Role-Based Routing** to separate customer shopping views from restricted admin controls.
+
+---
+
+## 📱 Responsive Design
+
+The application is engineered to provide a consistent, adaptive user experience across:
+
+* **Desktop Computers**
+* **Tablets**
+* **Mobile Devices**
+
+---
+
+## 💡 Project Highlights
+
+* Full-stack e-commerce architecture built with modular HTML, CSS, and Vanilla JavaScript.
+* Dedicated customer storefront and administrative control panel.
+* Real-time Firebase Firestore synchronization for inventory and order tracking.
+* Clean orange-accented light UI with cross-page navigation and footer consistency.
+* Complete end-to-end shopping workflow from browsing to order delivery tracking.
+
+---
+
+## 🤝 Feedback & Contributions
+
+Suggestions, feedback, and improvements are always welcome!
+
+If you find this project useful, consider giving the repository a ⭐.
