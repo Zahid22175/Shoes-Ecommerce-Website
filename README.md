@@ -1,53 +1,88 @@
-# STRIDE Footwear — Full-Stack E-Commerce & Admin Platform
+# 👟 STRIDE Footwear - Full-Stack E-Commerce & Admin Platform
 
-**STRIDE Footwear** is a responsive e-commerce web application and admin management system built with **HTML5**, **Tailwind CSS**, **Vanilla JavaScript (ES Modules)**, and **Firebase (Authentication & Cloud Firestore)**. It covers storefront shopping, live order tracking, role-based access control, and an administrative dashboard for managing inventory, orders, customers, promo codes, and messages.
-
----
-
-## Key Features
-
-### Customer Storefront
-* **Dynamic Catalog & Quick View:** Real-time product listings synced from Firestore with EU size selection, stock/low-stock indicators, quick-view modal, wishlist management, and shopping bag notifications.
-* **Order History & Live Tracking:** Authenticated customers can view past orders, filter by status (`All`, `Pending`, `Processing`, `Shipped`, `Delivered`, `Cancelled`), search orders/items, inspect purchase breakdowns, cancel eligible orders, and track delivery stages.
-* **Role-Based Authentication:** Sign up, sign in, and password reset flows powered by Firebase Auth, with automatic routing for customers and administrators.
-
-### Admin Dashboard
-* **Store & User Management:** Dedicated modules for store overview/analytics, shoes & inventory, orders, customers (including account status/blocking and order spend history), customer messages, and promo codes/coupons.
-* **Persistent UI Customizer:** Theme color mode, layout width, menu/header behavior, and accent/surface color preferences saved in `localStorage` alongside sidebar state persistence.
+A comprehensive, responsive web-based **Footwear E-Commerce & Store Management System** designed to deliver a seamless online sneaker shopping experience alongside complete administrative control over products, orders, customers, coupons, and support messages. Built using modern frontend technologies and Firebase cloud services.
 
 ---
 
-## Tech Stack
+## ✨ Live Demo
 
-* **Frontend:** HTML5, CSS3, Tailwind CSS, Vanilla JavaScript (ES6 Modules)
-* **Backend & Database:** Firebase Authentication, Firebase Cloud Firestore
-* **Icons & Typography:** Font Awesome, Plus Jakarta Sans (Google Fonts)
-* **Hosting:** GitHub Pages
+🌐 Live Website: [STRIDE Footwear Live](https://zahid22175.github.io/Shoes-Ecommerce-Website/index.html)
 
 ---
 
-## Project Structure
+## 🚀 Features
+
+* **Role-Based Access Control:** Separate user experiences and protected routing for Customers and Administrators.
+* **Dynamic Footwear Catalog:** Real-time product listings synced from Firestore with EU size selection (`36–45`), category filtering, and live stock/low-stock badges.
+* **Quick View & Wishlist:** Interactive quick-view product modal, persistent wishlist saving, and instant shopping bag popups.
+* **Shopping Cart & Checkout Flow:** Full cart management with size-level tracking, coupon code discounts, order placement, and downloadable PDF invoices.
+* **Order History & Live Tracking:** Customers can filter orders (`All`, `Pending`, `Processing`, `Shipped`, `Delivered`, `Cancelled`), search by order ID or product, cancel eligible orders, and inspect step-by-step delivery progress.
+* **Product Reviews & Ratings:** Customer star ratings and verified product feedback system.
+* **Admin Dashboard:** Centralized management for store analytics, footwear inventory, customer orders, user accounts, promo codes, and customer inquiries.
+* **Responsive UI/UX:** Fully optimized for mobile, tablet, and desktop screens with consistent navigation and footer architecture.
+* **Secure Authentication:** User registration, login, session persistence, and password reset powered by Firebase Authentication.
+* **Real-Time Database:** Live data synchronization across storefront and admin modules powered by Cloud Firestore.
+
+---
+
+## 🔑 Demo Login Credentials
+
+You can explore the customer storefront and protected features using a demo account.
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| 👤 Customer Account | `customer@stride.com` | `123456` |
+| 🛡️ Admin Dashboard | Private Access | Restricted |
+
+> **Note:** Replace the demo customer email/password above with your actual test account credentials from Firebase Authentication. Admin access remains restricted to authorized administrator accounts.
+
+---
+
+## 🛠️ Tech Stack
+
+* **HTML5 / CSS3** – Semantic page structure and custom styling
+* **Tailwind CSS & Bootstrap** – Modern utility-first styling and responsive grid components
+* **JavaScript (ES6+ Modules)** – Modular client-side architecture and dynamic state management
+* **Firebase Authentication** – Secure user signup, login, and role-based access control
+* **Cloud Firestore** – Real-time cloud NoSQL database for products, orders, users, coupons, and messages
+* **Font Awesome & Plus Jakarta Sans** – Dedicated UI icons and clean typography
+* **Git & GitHub Pages** – Version control and live static hosting
+
+---
+
+## 📁 Folder Structure
 
 ```text
-.
-├── index.html              # Storefront home page
-├── index.js                # Home banner, featured products, quick view & cart/wishlist logic
-├── style.css               # Shared storefront & admin styling
-├── firebase-config.js      # Firebase app, Auth, and Firestore initialization
+Shoes-Ecommerce-Website/
+├── index.html                  # Storefront landing page & featured drops
+├── index.js                    # Banner slider, featured catalog, quick view & cart/wishlist logic
+├── common.js                   # Shared navbar, account dropdown, footer & cart/wishlist badge sync
+├── style.css                   # Global custom styles, animations & responsive rules
+├── firebase-config.js          # Firebase app, Authentication & Cloud Firestore configuration
+├── images/                     # Product photos, hero banners & brand assets
 ├── auth/
-│   ├── auth.html           # Login, sign-up, and password reset UI
-│   └── auth.js             # Firebase Auth & Firestore role routing logic
-├── shop/                   # Product catalog & shopping experience
-├── checkout/               # Cart & order placement flow
+│   ├── auth.html               # Sign-in, registration & password reset interface
+│   └── auth.js                 # Firebase Auth handlers & role-based redirect logic
+├── shop/
+│   ├── shop.html               # Full footwear catalog with filters, search & pagination
+│   └── shop.js                 # Live Firestore product filtering, sorting & product details
+├── about/
+│   └── about.html              # Brand story, craftsmanship & store overview
+├── contact/
+│   ├── contact.html            # Customer support & inquiry form
+│   └── contact.js              # Firestore message submission handler
+├── checkout/
+│   ├── checkout.html           # Cart summary, shipping details & payment checkout
+│   └── checkout.js             # Order creation, stock updates & promo code validation
 ├── orders/
-│   ├── orders.html         # Customer order history & modals
-│   └── orders.js           # Realtime order filtering, tracking & cancellation
+│   ├── orders.html             # Customer order history & live tracking modals
+│   └── orders.js               # Real-time order filtering, status tracking & order cancellation
 └── admin/
-    ├── admin.html          # Admin overview dashboard
+    ├── admin.html              # Admin overview dashboard & store analytics
+    ├── products/               # Add, edit, delete & manage footwear inventory
+    ├── orders/                 # Manage customer orders & update delivery statuses
     ├── customers/
-    │   ├── customers.html  # Customers table, settings & theme customizer
-    │   └── customers.js    # Realtime users/orders/messages sync & UI state
-    ├── products/           # Shoes & inventory management
-    ├── orders/             # Admin order status management
-    ├── messages/           # Customer support messages
-    └── coupons/            # Promotional codes management
+    │   ├── customers.html      # Customer directory & dashboard UI customizer
+    │   └── customers.js        # Real-time user management & spend analytics
+    ├── coupons/                # Create & manage promotional discount codes
+    └── messages/               # View & respond to customer contact submissions
