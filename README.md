@@ -31,7 +31,7 @@ You can explore the customer storefront and protected features using a demo acco
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| 👤 Customer Account | `customer@stride.com` | `123456` |
+| 👤 Customer Account | shakir@gmail.com` | `123456` |
 | 🛡️ Admin Dashboard | Private Access | Restricted |
 
 > **Note:** Replace the demo customer email/password above with your actual test account credentials from Firebase Authentication. Admin access remains restricted to authorized administrator accounts.
