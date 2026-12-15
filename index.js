@@ -5,6 +5,11 @@ import { collection, onSnapshot, query, limit } from "https://www.gstatic.com/fi
 // CONSTANTS & AUTH SESSION STATE
 const featuredGrid = document.getElementById("featured-products-grid");
 
+const DEFAULT_SHOE_IMAGE =
+  "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85";
+const DEFAULT_POPUP_IMAGE =
+  "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80";
+
 const MEN_EU_SIZES = ["39", "40", "41", "42", "43", "44", "45"];
 const WOMEN_EU_SIZES = ["36", "37", "38", "39", "40", "41"];
 const ALL_EU_SIZES = ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45"];
@@ -45,7 +50,15 @@ function redirectToLogin() {
   window.location.href = "auth/auth.html";
 }
 
-// CATEGORY & SIZE HELPERS
+// IMAGE PATH, CATEGORY & SIZE HELPERS
+function resolveHomeImageUrl(rawUrl, fallbackUrl = DEFAULT_SHOE_IMAGE) {
+  const url = String(rawUrl || "").trim();
+  if (!url) return fallbackUrl;
+  if (/^(https?:)?\/\//i.test(url) || url.startsWith("data:")) return url;
+  // Normalize "../images/S1.jpg" or "/images/S1.jpg" -> "images/S1.jpg" for root index.html
+  return url.replace(/^(\.\.\/)+/, "").replace(/^\.?\//, "");
+}
+
 function isSportCategory(cat = "") {
   const normalized = String(cat).trim().toLowerCase();
   return (
@@ -101,6 +114,61 @@ function getCategorySizes(category = "", rawSizes = null, sizeStock = null) {
   return ALL_EU_SIZES;
 }
 
+// STORAGE & WISHLIST HELPERS
+function getStoredArray(key) {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function isProductWishlisted(productId) {
+  const wishlist = getStoredArray("stride_wishlist");
+  return wishlist.some((w) => String(w.id) === String(productId));
+}
+
+function toggleWishlistItem(item) {
+  let wishlist = getStoredArray("stride_wishlist");
+  const exists = wishlist.some((w) => String(w.id) === String(item.id));
+  let isAdded = false;
+
+  if (exists) {
+    wishlist = wishlist.filter((w) => String(w.id) !== String(item.id));
+  } else {
+    wishlist.push(item);
+    isAdded = true;
+  }
+
+  localStorage.setItem("stride_wishlist", JSON.stringify(wishlist));
+  window.dispatchEvent(new Event("storageUpdate"));
+  return isAdded;
+}
+
+function addItemToCart(item) {
+  if (!hasActiveSession()) {
+    redirectToLogin();
+    return;
+  }
+
+  const cart = getStoredArray("stride_cart");
+  const existingIndex = cart.findIndex(
+    (c) => String(c.id) === String(item.id) && String(c.size) === String(item.size)
+  );
+
+  if (existingIndex > -1) {
+    if (cart[existingIndex].quantity < item.stock) {
+      cart[existingIndex].quantity += 1;
+    }
+  } else {
+    cart.push(item);
+  }
+
+  localStorage.setItem("stride_cart", JSON.stringify(cart));
+  window.dispatchEvent(new Event("storageUpdate"));
+}
+
 // FEATURED PRODUCTS LOADER & CARD BUILDER
 function loadFeaturedProducts() {
   if (!featuredGrid) return;
@@ -137,6 +205,8 @@ function createProductCard(product, index = 0) {
   const sizes = getCategorySizes(product.category, product.sizes, product.sizeStock);
   const defaultSize = sizes[0];
   const categoryLabel = formatCategoryLabel(product.category);
+  const safeImage = resolveHomeImageUrl(product.imageUrl, DEFAULT_SHOE_IMAGE);
+  const normalizedProduct = { ...product, imageUrl: safeImage };
 
   const colIndex = index % 3;
   const slideClass =
@@ -148,8 +218,7 @@ function createProductCard(product, index = 0) {
       ? String(product.description).trim()
       : "Engineered with responsive cushioning, breathable mesh, and supreme comfort for all-day wear.";
 
-  const wishlist = JSON.parse(localStorage.getItem("stride_wishlist")) || [];
-  const isWishlisted = wishlist.some((w) => String(w.id) === String(product.id));
+  const isWishlisted = isProductWishlisted(product.id);
 
   let stockBadge = `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-600">
     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> In Stock (${stockCount})
@@ -177,7 +246,7 @@ function createProductCard(product, index = 0) {
         <div class="relative h-60 sm:h-72 rounded-2xl sm:rounded-[2rem] bg-gradient-to-br from-zinc-100 via-zinc-50 to-zinc-200/60 overflow-hidden flex items-center justify-center">
           <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.8)_0%,transparent_70%)]"></div>
 
-          <img src="${product.imageUrl || "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85"}"
+          <img src="${safeImage}"
                alt="${product.name}"
                class="relative z-10 w-full h-full object-cover group-hover:scale-110 group-hover:-rotate-2 transition-transform duration-500 ease-out ${!inStock ? "grayscale opacity-75" : ""}" />
 
@@ -196,7 +265,7 @@ function createProductCard(product, index = 0) {
                     data-id="${product.id}"
                     data-name="${product.name}"
                     data-price="${product.price}"
-                    data-image="${product.imageUrl}"
+                    data-image="${safeImage}"
                     title="Wishlist"
                     aria-label="Toggle Wishlist">
               <svg class="w-4 h-4 transition-transform active:scale-125 ${isWishlisted ? "fill-current" : ""}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -206,7 +275,7 @@ function createProductCard(product, index = 0) {
 
             <button type="button"
                     class="quick-view-btn w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-orange-600 backdrop-blur-md text-zinc-800 hover:text-white flex items-center justify-center shadow-lg opacity-100 sm:opacity-0 sm:translate-y-2 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-all duration-300 cursor-pointer"
-                    data-product='${JSON.stringify(product).replace(/'/g, "&apos;")}'
+                    data-product='${JSON.stringify(normalizedProduct).replace(/'/g, "&apos;")}'
                     title="Quick View"
                     aria-label="Quick View">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -266,7 +335,7 @@ function createProductCard(product, index = 0) {
                     data-id="${product.id}"
                     data-name="${product.name}"
                     data-price="${product.price}"
-                    data-image="${product.imageUrl}"
+                    data-image="${safeImage}"
                     data-stock="${product.stock}">
               ${inStock ? `
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -283,23 +352,26 @@ function createProductCard(product, index = 0) {
 }
 
 // WISHLIST SYNC, FEEDBACK POPUPS & CARD EVENTS
+function applyWishlistVisualState(btn, isWishlisted) {
+  if (!btn) return;
+  const svg = btn.querySelector("svg");
+  btn.classList.toggle("bg-orange-600", isWishlisted);
+  btn.classList.toggle("hover:bg-orange-500", isWishlisted);
+  btn.classList.toggle("text-white", isWishlisted);
+  btn.classList.toggle("scale-105", isWishlisted);
+  btn.classList.toggle("shadow-orange-600/30", isWishlisted);
+  btn.classList.toggle("bg-white/90", !isWishlisted);
+  btn.classList.toggle("text-zinc-800", !isWishlisted);
+  svg?.classList.toggle("fill-current", isWishlisted);
+}
+
 function syncWishlistButtons() {
-  const wishlist = JSON.parse(localStorage.getItem("stride_wishlist")) || [];
+  const wishlist = getStoredArray("stride_wishlist");
   const wishlistedIds = new Set(wishlist.map((w) => String(w.id)));
 
   document.querySelectorAll(".wishlist-toggle-btn").forEach((wishBtn) => {
     const isWishlisted = wishlistedIds.has(String(wishBtn.dataset.id || ""));
-    const svg = wishBtn.querySelector("svg");
-
-    if (isWishlisted) {
-      wishBtn.classList.remove("bg-white/90", "text-zinc-800");
-      wishBtn.classList.add("bg-orange-600", "hover:bg-orange-500", "text-white", "scale-105", "shadow-orange-600/30");
-      svg?.classList.add("fill-current");
-    } else {
-      wishBtn.classList.remove("bg-orange-600", "hover:bg-orange-500", "text-white", "scale-105", "shadow-orange-600/30");
-      wishBtn.classList.add("bg-white/90", "text-zinc-800", "hover:bg-orange-600", "hover:text-white");
-      svg?.classList.remove("fill-current");
-    }
+    applyWishlistVisualState(wishBtn, isWishlisted);
   });
 }
 
@@ -307,12 +379,13 @@ function showAddToBagPopup(item) {
   document.getElementById("stride-bag-popup")?.remove();
   if (bagPopupTimer) clearTimeout(bagPopupTimer);
 
-  const cart = JSON.parse(localStorage.getItem("stride_cart")) || [];
+  const cart = getStoredArray("stride_cart");
   const totalItems = cart.reduce((sum, entry) => sum + (Number(entry.quantity) || 1), 0);
   const subtotal = cart.reduce(
     (sum, entry) => sum + (Number(entry.price) || 0) * (Number(entry.quantity) || 1),
     0
   );
+  const popupImg = resolveHomeImageUrl(item.imageUrl, DEFAULT_POPUP_IMAGE);
 
   const popup = document.createElement("div");
   popup.id = "stride-bag-popup";
@@ -340,7 +413,7 @@ function showAddToBagPopup(item) {
     <div class="p-5">
       <div class="flex items-center gap-4">
         <div class="w-20 h-20 rounded-2xl bg-zinc-100 border border-zinc-200/70 overflow-hidden shrink-0">
-          <img src="${item.imageUrl || "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80"}"
+          <img src="${popupImg}"
                alt="${item.name}"
                class="w-full h-full object-cover" />
         </div>
@@ -443,7 +516,7 @@ function attachCardEvents() {
         id: btn.dataset.id,
         name: btn.dataset.name,
         price: Number(btn.dataset.price),
-        imageUrl: btn.dataset.image
+        imageUrl: resolveHomeImageUrl(btn.dataset.image, DEFAULT_SHOE_IMAGE)
       });
       syncWishlistButtons();
       showToast(isAdded ? "Saved to Wishlist!" : "Removed from Wishlist");
@@ -464,7 +537,7 @@ function attachCardEvents() {
         id: btn.dataset.id,
         name: btn.dataset.name,
         price: Number(btn.dataset.price),
-        imageUrl: btn.dataset.image,
+        imageUrl: resolveHomeImageUrl(btn.dataset.image, DEFAULT_SHOE_IMAGE),
         stock: Number(btn.dataset.stock),
         size: chosenSize,
         quantity: 1
@@ -486,7 +559,7 @@ function attachCardEvents() {
   });
 }
 
-// QUICK VIEW MODAL & CART/WISHLIST STORAGE HELPERS
+// QUICK VIEW MODAL
 function closeQuickView() {
   const modal = document.getElementById("quick-view-modal");
   if (!modal) return;
@@ -522,9 +595,8 @@ function openQuickView(product) {
   const inStock = stockCount > 0;
   const defaultSize = sizes[0];
   const categoryLabel = formatCategoryLabel(product.category);
-
-  const wishlist = JSON.parse(localStorage.getItem("stride_wishlist")) || [];
-  const isWishlisted = wishlist.some((w) => String(w.id) === String(product.id));
+  const safeImage = resolveHomeImageUrl(product.imageUrl, DEFAULT_SHOE_IMAGE);
+  const isWishlisted = isProductWishlisted(product.id);
 
   const descriptionText =
     product.description && String(product.description).trim()
@@ -536,7 +608,7 @@ function openQuickView(product) {
   content.innerHTML = `
     <div class="md:col-span-5 flex flex-col justify-between bg-zinc-50 rounded-2xl p-3 border border-zinc-200/80 min-w-0">
       <div class="relative h-56 sm:h-64 rounded-xl overflow-hidden bg-white border border-zinc-200/60">
-        <img src="${product.imageUrl || "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85"}"
+        <img src="${safeImage}"
              alt="${product.name}"
              class="w-full h-full object-cover ${!inStock ? "grayscale opacity-75" : ""}" />
         <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-orange-600/95 text-white text-[10px] font-black uppercase tracking-widest">
@@ -650,22 +722,19 @@ function openQuickView(product) {
       id: product.id,
       name: product.name,
       price: Number(product.price),
-      imageUrl: product.imageUrl
+      imageUrl: safeImage
     });
     syncWishlistButtons();
-    const svg = wishBtn.querySelector("svg");
 
-    if (added) {
-      wishBtn.classList.remove("bg-zinc-50", "border-zinc-200", "text-zinc-700");
-      wishBtn.classList.add("bg-orange-50", "border-orange-300", "text-orange-600");
-      svg?.classList.add("fill-current");
-      showToast("Saved to Wishlist!");
-    } else {
-      wishBtn.classList.remove("bg-orange-50", "border-orange-300", "text-orange-600");
-      wishBtn.classList.add("bg-zinc-50", "border-zinc-200", "text-zinc-700");
-      svg?.classList.remove("fill-current");
-      showToast("Removed from Wishlist");
-    }
+    wishBtn.classList.toggle("bg-orange-50", added);
+    wishBtn.classList.toggle("border-orange-300", added);
+    wishBtn.classList.toggle("text-orange-600", added);
+    wishBtn.classList.toggle("bg-zinc-50", !added);
+    wishBtn.classList.toggle("border-zinc-200", !added);
+    wishBtn.classList.toggle("text-zinc-700", !added);
+    wishBtn.querySelector("svg")?.classList.toggle("fill-current", added);
+
+    showToast(added ? "Saved to Wishlist!" : "Removed from Wishlist");
   });
 
   if (inStock) {
@@ -699,7 +768,7 @@ function openQuickView(product) {
         id: product.id,
         name: product.name,
         price: Number(product.price),
-        imageUrl: product.imageUrl,
+        imageUrl: safeImage,
         stock: stockCount,
         size: selectedSize,
         quantity: 1
@@ -710,46 +779,6 @@ function openQuickView(product) {
       showAddToBagPopup(item);
     });
   }
-}
-
-function toggleWishlistItem(item) {
-  let wishlist = JSON.parse(localStorage.getItem("stride_wishlist")) || [];
-  const exists = wishlist.some((w) => String(w.id) === String(item.id));
-  let isAdded = false;
-
-  if (exists) {
-    wishlist = wishlist.filter((w) => String(w.id) !== String(item.id));
-  } else {
-    wishlist.push(item);
-    isAdded = true;
-  }
-
-  localStorage.setItem("stride_wishlist", JSON.stringify(wishlist));
-  window.dispatchEvent(new Event("storageUpdate"));
-  return isAdded;
-}
-
-function addItemToCart(item) {
-  if (!hasActiveSession()) {
-    redirectToLogin();
-    return;
-  }
-
-  let cart = JSON.parse(localStorage.getItem("stride_cart")) || [];
-  const existingIndex = cart.findIndex(
-    (c) => String(c.id) === String(item.id) && String(c.size) === String(item.size)
-  );
-
-  if (existingIndex > -1) {
-    if (cart[existingIndex].quantity < item.stock) {
-      cart[existingIndex].quantity += 1;
-    }
-  } else {
-    cart.push(item);
-  }
-
-  localStorage.setItem("stride_cart", JSON.stringify(cart));
-  window.dispatchEvent(new Event("storageUpdate"));
 }
 
 window.addEventListener("storageUpdate", syncWishlistButtons);
